@@ -1,0 +1,231 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* NexoTerminal — hoja de estilos de la interfaz.
+ * Las variables con prefijo de dólar se sustituyen desde assets/themes/<tema>.json.
+ * Todos los selectores están limitados a clases nexo-* para no alterar
+ * otras aplicaciones ni el tema del sistema. */
+
+window.nexo-window,
+window.nexo-window.background {
+  background-color: $window_bg;
+}
+
+/* Barra de título */
+headerbar.nexo-headerbar,
+headerbar.nexo-headerbar:backdrop {
+  background: $window_bg;
+  border: none;
+  box-shadow: none;
+  min-height: 38px;
+  padding: 0 6px;
+}
+headerbar.nexo-headerbar .title {
+  color: $headerbar_fg;
+  font-weight: 500;
+}
+headerbar.nexo-headerbar:backdrop .title { color: $icon_dim; }
+
+/* Botones de icono genéricos */
+button.nexo-icon-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: $icon;
+  -gtk-icon-shadow: none;
+  transition: background-color 120ms ease-out;
+}
+button.nexo-icon-button:hover { background-color: $hover_bg; }
+button.nexo-icon-button:active,
+button.nexo-icon-button:checked { background-color: $active_bg; }
+button.nexo-icon-button.small {
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 6px;
+}
+
+/* Barra lateral */
+.nexo-sidebar {
+  background-color: $sidebar_bg;
+  border-radius: 10px;
+  margin: 0 0 8px 8px;
+  padding: 6px 4px;
+}
+.nexo-sidebar.right { margin: 0 8px 8px 0; }
+.nexo-sidebar button.nexo-icon-button {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+}
+.nexo-sidebar separator {
+  background-color: $separator;
+  min-height: 1px;
+  margin: 6px 4px;
+}
+
+/* Pestañas */
+notebook.nexo-notebook,
+notebook.nexo-notebook > stack {
+  background-color: $window_bg;
+}
+/* Barra de pestañas propia (diseño aprobado): franja diferenciada; la
+ * pestaña activa toma el color de la salida y se une a ella; «+» y «▾» van
+ * justo después de la última pestaña. */
+.nexo-tabbar {
+  background-color: $tab_active_bg;
+  padding: 6px 8px 0 8px;
+}
+.nexo-tab {
+  min-height: 34px;
+  padding: 0 6px 0 14px;
+  border-radius: 8px 8px 0 0;
+  color: $tab_fg;
+  transition: background-color 120ms ease-out;
+}
+.nexo-tab:hover { background-color: $hover_bg; }
+.nexo-tab:checked {
+  background-color: $window_bg;
+  color: $tab_active_fg;
+}
+.nexo-tab label { color: inherit; }
+.nexo-tab button.nexo-tab-close { color: inherit; }
+.nexo-new-session {
+  margin: 0 0 6px 8px;
+}
+button.nexo-icon-button.nexo-tabbar-button {
+  min-width: 30px;
+  min-height: 28px;
+  border-radius: 6px;
+  background-color: $hover_bg;
+  color: $tab_active_fg;
+}
+button.nexo-icon-button.nexo-tabbar-button.nexo-new-session-menu { min-width: 24px; }
+button.nexo-icon-button.nexo-tabbar-button:hover { background-color: $active_bg; }
+
+/* Menú «Nueva pestaña / Nueva ventana» con sus atajos */
+window.nexo-tab-menu-window,
+window.nexo-tab-menu-window decoration {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+menu.nexo-tab-menu,
+.nexo-tab-menu {
+  background-color: $overlay_bg;
+  color: $overlay_fg;
+  border: 1px solid $separator;
+  border-radius: 8px;
+  padding: 4px 0;
+}
+.nexo-tab-menu menuitem {
+  min-height: 36px;
+  padding: 0 16px;
+  color: $overlay_fg;
+}
+.nexo-tab-menu menuitem:hover { background-color: $hover_bg; }
+.nexo-tab-menu separator {
+  background-color: $separator;
+  min-height: 1px;
+  margin: 2px 12px;
+}
+.nexo-tab-menu .nexo-menu-shortcut { color: $icon_dim; }
+
+/* Terminal */
+vte-terminal.nexo-terminal { padding: 4px 10px 4px 12px; }
+scrolledwindow.nexo-terminal-container { background-color: $window_bg; }
+
+/* Barra de búsqueda y avisos flotantes */
+.nexo-floating {
+  background-color: $overlay_bg;
+  color: $overlay_fg;
+  border-radius: 10px;
+  border: 1px solid $separator;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.nexo-searchbar { padding: 4px; margin: 6px 18px; }
+.nexo-searchbar entry {
+  min-height: 26px;
+  border-radius: 7px;
+}
+.nexo-searchbar entry.nexo-no-match { color: $error; }
+.nexo-searchbar togglebutton.nexo-text-toggle,
+.nexo-searchbar button.nexo-text-toggle {
+  min-width: 28px;
+  min-height: 26px;
+  padding: 0 4px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: $icon_dim;
+  font-size: 0.9em;
+}
+.nexo-searchbar .nexo-text-toggle:checked {
+  background-color: $active_bg;
+  color: $overlay_fg;
+}
+.nexo-toast { padding: 8px 14px; margin: 14px; }
+
+/* Ventanas emergentes de la barra lateral */
+.nexo-popover-title { font-weight: 600; margin-bottom: 4px; }
+.nexo-popover-dim { color: $icon_dim; font-size: 0.9em; }
+.nexo-popover row { border-radius: 7px; }
+
+/* Etapa 2: tamaño de los iconos de la barra lateral */
+.nexo-sidebar.icons-16 button.nexo-icon-button { min-width: 28px; min-height: 28px; }
+.nexo-sidebar.icons-24 button.nexo-icon-button { min-width: 36px; min-height: 36px; }
+.nexo-sidebar scrolledwindow,
+.nexo-sidebar viewport { background: transparent; border: none; box-shadow: none; }
+
+/* Etapa 2: menús de accesos rápidos y favoritos */
+.nexo-popover row { padding: 0; }
+.nexo-popover-footer button { padding: 2px 8px; }
+.nexo-status-warning { color: $error; font-size: 0.9em; }
+.nexo-command { font-family: monospace; }
+.nexo-prefs-section { font-weight: 600; margin-top: 6px; }
+.nexo-dim { color: $icon_dim; font-size: 0.9em; }
+
+/* Etapa 3.2 (0.3.0-beta.7) — idioma pendiente de reinicio: aviso amarillo y botón verde.
+   El texto mezcla el amarillo con el color de texto del tema: legible en claro y oscuro. */
+.nexo-language-warning {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 165, 10, 0.75);
+  background-color: rgba(246, 211, 45, 0.16);
+}
+.nexo-language-warning label { color: mix(@theme_fg_color, #c88a00, 0.7); }
+.nexo-language-warning-icon { color: #e5a50a; }
+button.nexo-restart-button {
+  background-image: none;
+  background-color: #2ea043;
+  border-color: #238636;
+  color: #ffffff;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+button.nexo-restart-button:hover { background-color: #3fb950; }
+button.nexo-restart-button:active { background-color: #238636; }
+button.nexo-restart-button label { color: #ffffff; }
+
+/* Etapa 2.1 — barra de estado inferior (≈22 px) */
+.nexo-statusbar {
+  min-height: 22px;
+  padding: 0 12px;
+  background-color: $window_bg;
+  border-top: 1px solid $separator;
+  font-size: 0.82em;
+}
+.nexo-statusbar label { color: $icon_dim; }
+.nexo-statusbar label.nexo-status-message { color: $headerbar_fg; }
+.nexo-statusbar label.nexo-status-message.warning { color: $error; }
+.nexo-statusbar label.nexo-status-busy { color: $accent; }
+
+/* Vista previa del prompt en Preferencias */
+.nexo-prompt-preview {
+  font-family: monospace;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: #1e1f22;
+}

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Pruebas y paquete reproducible. Preparado para el futuro repositorio (no publicado).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi gir1.2-gtk-3.0 gir1.2-vte-2.91 gir1.2-pango-1.0 \
+            xvfb dbus-x11 desktop-file-utils appstream fonts-dejavu-core gettext
+      - name: Traducciones (locale/ no se versiona)
+        run: sh po/compile.sh
+      - name: Pruebas (Xvfb)
+        run: |
+          export XDG_RUNTIME_DIR=$(mktemp -d) && chmod 700 "$XDG_RUNTIME_DIR"
+          dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Validar metadatos
+        run: |
+          desktop-file-validate packaging/applications/*.desktop
+          appstreamcli validate --no-net packaging/metainfo/*.xml
+      - name: "Paquete .deb (dos veces: debe ser idéntico)"
+        run: |
+          sh packaging/build-deb.sh dist
+          sh packaging/build-deb.sh /tmp/rebuild
+          cmp dist/*.deb /tmp/rebuild/*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexoterminal-deb
+          path: dist/

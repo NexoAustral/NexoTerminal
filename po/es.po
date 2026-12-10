@@ -1,0 +1,2287 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Spanish translation of NexoTerminal.
+# Copyright (C) 2026 NexoAustral
+# This file is distributed under the same license as the NexoTerminal package.
+# The Spanish texts are those of the approved 0.3.0-beta.5 interface.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NexoTerminal 1.0.0\n"
+"Report-Msgid-Bugs-To: contacto@nexoaustral.tech\n"
+"POT-Creation-Date: 2026-12-09 00:00-0300\n"
+"PO-Revision-Date: 2026-12-09 00:00-0300\n"
+"Last-Translator: NexoAustral <contacto@nexoaustral.tech>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language-Name: Español\n"
+
+#: src/nexoterminal/about.py:54
+msgid "A native, lightweight terminal emulator for Linux."
+msgstr "Un emulador de terminal nativo y ligero para Linux."
+
+#: src/nexoterminal/about.py:58
+msgid ""
+"NexoTerminal is an independent project. It is not affiliated with, sponsored "
+"or endorsed by IBM or by VileR."
+msgstr ""
+"NexoTerminal es un proyecto independiente. No está afiliado a IBM ni a "
+"VileR, ni cuenta con su patrocinio o respaldo."
+
+#: src/nexoterminal/about.py:67
+msgid "Source code"
+msgstr "Código fuente"
+
+#: src/nexoterminal/about.py:68
+msgid "Classic CMD font"
+msgstr "Fuente «CMD clásico»"
+
+#: src/nexoterminal/about.py:71
+#, python-brace-format
+msgid "License: {license}"
+msgstr "Licencia: {license}"
+
+#: src/nexoterminal/about.py:72
+msgid "Historical origin: IBM EGA character set (1984)"
+msgstr "Procedencia histórica: juego de caracteres IBM EGA (1984)"
+
+#: src/nexoterminal/about.py:82
+msgid ""
+"NexoTerminal is free software: you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License, version 3 only (GPL-3.0-"
+"only). It comes with absolutely no warranty."
+msgstr ""
+"NexoTerminal es software libre: puede redistribuirlo o modificarlo según los "
+"términos de la Licencia Pública General de GNU, únicamente en su versión 3 "
+"(GPL-3.0-only). Se ofrece sin ninguna garantía."
+
+#: src/nexoterminal/about.py:85
+#, python-brace-format
+msgid ""
+"The bundled font {font} is not covered by the GPL. It is an independent work "
+"by {author} ({project}, {site}), distributed unmodified under the Creative "
+"Commons Attribution-ShareAlike 4.0 International license ({license})."
+msgstr ""
+"La fuente incluida {font} no está cubierta por la GPL. Es una obra "
+"independiente de {author} ({project}, {site}), distribuida sin "
+"modificaciones bajo la licencia Creative Commons Atribución-CompartirIgual "
+"4.0 Internacional ({license})."
+
+#: src/nexoterminal/about.py:90
+#, python-brace-format
+msgid ""
+"Its glyphs reproduce the character set of the IBM Enhanced Graphics Adapter "
+"(EGA, 1984). The license granted by {author} covers the adaptation; the "
+"legal status of the original IBM designs may differ between countries and "
+"has not been established. IBM has not authorized, sponsored or endorsed "
+"NexoTerminal."
+msgstr ""
+"Sus caracteres reproducen el juego de caracteres del IBM Enhanced Graphics "
+"Adapter (EGA, 1984). La licencia otorgada por {author} cubre la adaptación; "
+"la situación jurídica de los diseños originales de IBM puede variar según el "
+"país y no se ha determinado. IBM no ha autorizado, patrocinado ni respaldado "
+"NexoTerminal."
+
+#: src/nexoterminal/about.py:100 src/nexoterminal/about.py:106
+#, python-brace-format
+msgid "The license text was not found. See {url}"
+msgstr "No se encontró el texto de la licencia. Consulte {url}"
+
+#: src/nexoterminal/about.py:145
+msgid "translator-credits"
+msgstr "NexoAustral https://nexoaustral.tech"
+
+#: src/nexoterminal/application.py:74
+msgid "Initial working directory"
+msgstr "Directorio de trabajo inicial"
+
+#: src/nexoterminal/application.py:76
+msgid "Show the version"
+msgstr "Mostrar la versión"
+
+#: src/nexoterminal/application.py:78
+msgid "Run in a separate process"
+msgstr "Ejecutar en un proceso independiente"
+
+#: src/nexoterminal/application.py:157
+#, python-brace-format
+msgid ""
+"{file} was damaged: it was moved aside as {backup} and the default values "
+"are used."
+msgstr ""
+"{file} estaba dañado: se apartó como {backup} y se usan los valores "
+"predeterminados."
+
+#: src/nexoterminal/application.py:161
+#, python-brace-format
+msgid "Could not read {file} ({error}); it will not be changed."
+msgstr "No se pudo leer {file} ({error}); no se modificará."
+
+#: src/nexoterminal/application.py:164
+#, python-brace-format
+msgid ""
+"Settings migrated from version {version} (copy in preferences.json."
+"v{version}.bak)."
+msgstr ""
+"Configuración migrada desde la versión {version} (copia en preferences.json."
+"v{version}.bak)."
+
+#: src/nexoterminal/application.py:169
+#, python-brace-format
+msgid "{n} invalid setting was ignored."
+msgid_plural "{n} invalid settings were ignored."
+msgstr[0] "Se ignoraron {n} valores no válidos de la configuración."
+msgstr[1] "Se ignoraron {n} valores no válidos de la configuración."
+
+#: src/nexoterminal/application.py:330
+msgid "Restart NexoTerminal?"
+msgstr "¿Reiniciar NexoTerminal?"
+
+#: src/nexoterminal/application.py:331 src/nexoterminal/window.py:428
+#, python-brace-format
+msgid "Processes are running ({names}) and will be terminated."
+msgstr "Hay procesos en ejecución ({names}) que se terminarán."
+
+#: src/nexoterminal/application.py:333 src/nexoterminal/prefs_window.py:615
+msgid "Restart now"
+msgstr "Reiniciar ahora"
+
+#: src/nexoterminal/application.py:382
+msgid "Could not save the quick launcher"
+msgstr "No se pudo guardar el acceso rápido"
+
+#: src/nexoterminal/application.py:387
+msgid "Add Folder to Favorites"
+msgstr "Añadir carpeta a favoritos"
+
+#: src/nexoterminal/application.py:389
+msgid "Add"
+msgstr "Añadir"
+
+#: src/nexoterminal/application.py:389 src/nexoterminal/application.py:414
+#: src/nexoterminal/application.py:456 src/nexoterminal/application.py:481
+#: src/nexoterminal/application.py:540 src/nexoterminal/dialogs.py:30
+#: src/nexoterminal/dialogs.py:42 src/nexoterminal/dialogs.py:62
+#: src/nexoterminal/dialogs.py:101 src/nexoterminal/dialogs.py:139
+#: src/nexoterminal/dialogs.py:152 src/nexoterminal/launcher_editor.py:39
+#: src/nexoterminal/launcher_editor.py:157 src/nexoterminal/prefs_window.py:436
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/nexoterminal/application.py:402
+msgid "Could not add the folder"
+msgstr "No se pudo añadir la carpeta"
+
+#: src/nexoterminal/application.py:412
+msgid "Edit Favorite"
+msgstr "Editar favorito"
+
+#: src/nexoterminal/application.py:415 src/nexoterminal/dialogs.py:152
+#: src/nexoterminal/launcher_editor.py:40
+msgid "Save"
+msgstr "Guardar"
+
+#: src/nexoterminal/application.py:422 src/nexoterminal/launcher_editor.py:57
+msgid "Name"
+msgstr "Nombre"
+
+#: src/nexoterminal/application.py:422 src/nexoterminal/prefs_window.py:693
+msgid "Path"
+msgstr "Ruta"
+
+#: src/nexoterminal/application.py:432
+#, python-brace-format
+msgid "Warning: the path {status}."
+msgstr "Aviso: la ruta {status}."
+
+#: src/nexoterminal/application.py:447
+msgid "Could not save the favorite"
+msgstr "No se pudo guardar el favorito"
+
+#: src/nexoterminal/application.py:455
+msgid "Export Settings"
+msgstr "Exportar configuración"
+
+#: src/nexoterminal/application.py:456
+msgid "Export"
+msgstr "Exportar"
+
+#: src/nexoterminal/application.py:458
+msgid "nexoterminal-settings.json"
+msgstr "nexoterminal-configuracion.json"
+
+#: src/nexoterminal/application.py:468
+msgid "Could not export"
+msgstr "No se pudo exportar"
+
+#: src/nexoterminal/application.py:471 src/nexoterminal/statusbar.py:35
+msgid "Settings exported"
+msgstr "Configuración exportada"
+
+#: src/nexoterminal/application.py:472
+#, python-brace-format
+msgid ""
+"Preferences, {launchers} quick launchers and {favorites} favorites in {file}."
+msgstr ""
+"Preferencias, {launchers} accesos rápidos y {favorites} favoritos en {file}."
+
+#: src/nexoterminal/application.py:480
+msgid "Import Settings"
+msgstr "Importar configuración"
+
+#: src/nexoterminal/application.py:481 src/nexoterminal/application.py:541
+msgid "Import"
+msgstr "Importar"
+
+#: src/nexoterminal/application.py:483
+msgid "NexoTerminal settings (JSON)"
+msgstr "Configuración de NexoTerminal (JSON)"
+
+#: src/nexoterminal/application.py:495 src/nexoterminal/application.py:503
+msgid "Could not import"
+msgstr "No se pudo importar"
+
+#: src/nexoterminal/application.py:506
+msgid "Import completed. No command was run."
+msgstr "Importación completada. No se ejecutó ningún comando."
+
+#: src/nexoterminal/application.py:508
+#, python-brace-format
+msgid "{n} launcher that runs commands now asks for confirmation."
+msgid_plural "{n} launchers that run commands now ask for confirmation."
+msgstr[0] "{n} accesos que ejecutan comandos quedaron con confirmación previa."
+msgstr[1] "{n} accesos que ejecutan comandos quedaron con confirmación previa."
+
+#: src/nexoterminal/application.py:513
+#, python-brace-format
+msgid "{n} invalid item was discarded."
+msgid_plural "{n} invalid items were discarded."
+msgstr[0] "Se descartaron {n} elementos no válidos."
+msgstr[1] "Se descartaron {n} elementos no válidos."
+
+#: src/nexoterminal/application.py:516 src/nexoterminal/statusbar.py:36
+msgid "Settings imported"
+msgstr "Configuración importada"
+
+#: src/nexoterminal/application.py:524
+msgid "What do you want to import?"
+msgstr "¿Qué desea importar?"
+
+#: src/nexoterminal/application.py:525
+msgid "Importing does not run any command."
+msgstr "Importar no ejecuta ningún comando."
+
+#: src/nexoterminal/application.py:527 src/nexoterminal/keybindings.py:36
+#: src/nexoterminal/prefs_window.py:95 src/nexoterminal/prefs_window.py:108
+msgid "Preferences"
+msgstr "Preferencias"
+
+#: src/nexoterminal/application.py:530
+#, python-brace-format
+msgid "Quick launchers ({n})"
+msgstr "Accesos rápidos ({n})"
+
+#: src/nexoterminal/application.py:533
+msgid "Add them to the current ones (instead of replacing them)"
+msgstr "Añadirlos a los actuales (en lugar de sustituirlos)"
+
+#: src/nexoterminal/application.py:535
+msgid "Favorite folders and commands"
+msgstr "Directorios y comandos favoritos"
+
+#: src/nexoterminal/application.py:569
+msgid "Could not restore"
+msgstr "No se pudo restaurar"
+
+#: src/nexoterminal/application.py:584
+msgid ""
+"NexoTerminal does not run as root. Open it as your user and use “sudo” "
+"inside the terminal when needed."
+msgstr ""
+"NexoTerminal no se ejecuta como root. Ábrelo con tu usuario y usa «sudo» "
+"dentro de la terminal cuando haga falta."
+
+#: src/nexoterminal/dialogs.py:53
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "¿Ejecutar «{name}»?"
+
+#: src/nexoterminal/dialogs.py:63 src/nexoterminal/launcher_editor.py:19
+msgid "Run"
+msgstr "Ejecutar"
+
+#: src/nexoterminal/dialogs.py:74 src/nexoterminal/dialogs.py:81
+#: src/nexoterminal/dialogs.py:140
+msgid "OK"
+msgstr "Aceptar"
+
+#: src/nexoterminal/dialogs.py:91
+msgid "Restore the default settings?"
+msgstr "¿Restaurar los valores predeterminados?"
+
+#: src/nexoterminal/dialogs.py:92
+msgid "This cannot be undone. Nothing is run."
+msgstr "Esta acción no se puede deshacer. Nada se ejecuta."
+
+#: src/nexoterminal/dialogs.py:95
+msgid "Preferences (appearance, terminal, interface and shortcuts)"
+msgstr "Preferencias (apariencia, terminal, interfaz y atajos)"
+
+#: src/nexoterminal/dialogs.py:97
+msgid "Quick launchers (the examples are restored)"
+msgstr "Accesos rápidos (se recuperan los ejemplos)"
+
+#: src/nexoterminal/dialogs.py:98
+msgid "Favorite folders and favorite commands"
+msgstr "Directorios favoritos y comandos favoritos"
+
+#: src/nexoterminal/dialogs.py:102 src/nexoterminal/prefs_window.py:918
+msgid "Restore"
+msgstr "Restaurar"
+
+#: src/nexoterminal/dialogs.py:115 src/nexoterminal/popovers.py:220
+#: src/nexoterminal/prefs_window.py:33
+msgid "Keyboard Shortcuts"
+msgstr "Atajos de teclado"
+
+#: src/nexoterminal/dialogs.py:128 src/nexoterminal/prefs_window.py:121
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/nexoterminal/dialogs.py:158
+msgid "Text (*.txt)"
+msgstr "Texto (*.txt)"
+
+#: src/nexoterminal/exchange.py:50
+msgid "The file is not a NexoTerminal export."
+msgstr "El archivo no es una exportación de NexoTerminal."
+
+#: src/nexoterminal/exchange.py:53
+msgid "Invalid export version."
+msgstr "Versión de exportación no válida."
+
+#: src/nexoterminal/exchange.py:55
+msgid "The file comes from a newer version of NexoTerminal."
+msgstr "El archivo procede de una versión más reciente de NexoTerminal."
+
+#: src/nexoterminal/exchange.py:84
+msgid "The file contains nothing to import."
+msgstr "El archivo no contiene datos que importar."
+
+#: src/nexoterminal/exchange.py:92
+msgid "The file is too large."
+msgstr "El archivo es demasiado grande."
+
+#: src/nexoterminal/exchange.py:96
+#, python-brace-format
+msgid "The file is not valid JSON: {error}"
+msgstr "El archivo no es JSON válido: {error}"
+
+#: src/nexoterminal/favorites.py:30
+msgid "does not exist"
+msgstr "no existe"
+
+#: src/nexoterminal/favorites.py:31
+msgid "drive not mounted"
+msgstr "unidad no montada"
+
+#: src/nexoterminal/favorites.py:32
+msgid "is not a folder"
+msgstr "no es una carpeta"
+
+#: src/nexoterminal/favorites.py:33
+msgid "no access permission"
+msgstr "sin permiso de acceso"
+
+#: src/nexoterminal/favorites.py:39 src/nexoterminal/launcher_editor.py:17
+#: src/nexoterminal/launchers.py:155 src/nexoterminal/launchers.py:171
+#: src/nexoterminal/prefs_window.py:405 src/nexoterminal/prefs_window.py:460
+msgid "Home folder"
+msgstr "Carpeta personal"
+
+#: src/nexoterminal/favorites.py:39 src/nexoterminal/launchers.py:154
+#: src/nexoterminal/launchers.py:170 src/nexoterminal/popovers.py:84
+#: src/nexoterminal/sidebar.py:39
+msgid "Projects"
+msgstr "Proyectos"
+
+#: src/nexoterminal/favorites.py:103
+msgid "invalid entry"
+msgstr "entrada no válida"
+
+#: src/nexoterminal/favorites.py:106
+msgid "invalid name"
+msgstr "nombre no válido"
+
+#: src/nexoterminal/favorites.py:109
+msgid "invalid path"
+msgstr "ruta no válida"
+
+#: src/nexoterminal/favorites.py:115
+msgid "the path must be absolute"
+msgstr "la ruta debe ser absoluta"
+
+#: src/nexoterminal/favorites.py:121
+msgid "invalid command"
+msgstr "comando no válido"
+
+#: src/nexoterminal/history.py:109
+msgid "Shell history is turned off (HISTFILE is empty)."
+msgstr "El historial del shell está desactivado (HISTFILE vacío)."
+
+#: src/nexoterminal/history.py:113
+msgid "There is no history file yet."
+msgstr "Todavía no existe un archivo de historial."
+
+#: src/nexoterminal/history.py:115
+#, python-brace-format
+msgid "Could not read the history: {error}"
+msgstr "No se pudo leer el historial: {error}"
+
+#: src/nexoterminal/history_window.py:29 src/nexoterminal/history_window.py:36
+#: src/nexoterminal/keybindings.py:37 src/nexoterminal/sidebar.py:32
+msgid "Command History"
+msgstr "Historial de comandos"
+
+#: src/nexoterminal/history_window.py:40
+msgid "All"
+msgstr "Todos"
+
+#: src/nexoterminal/history_window.py:41 src/nexoterminal/prefs_window.py:38
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: src/nexoterminal/history_window.py:47
+msgid "Search history"
+msgstr "Buscar en el historial"
+
+#: src/nexoterminal/history_window.py:64 src/nexoterminal/launcher_editor.py:90
+msgid "Command"
+msgstr "Comando"
+
+#: src/nexoterminal/history_window.py:72 src/nexoterminal/keybindings.py:19
+#: src/nexoterminal/sidebar.py:29 src/nexoterminal/sidebar.py:37
+#: src/nexoterminal/window.py:906
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/nexoterminal/history_window.py:74 src/nexoterminal/history_window.py:153
+msgid "Mark as favorite"
+msgstr "Marcar como favorito"
+
+#: src/nexoterminal/history_window.py:76
+msgid "Insert"
+msgstr "Insertar"
+
+#: src/nexoterminal/history_window.py:77
+msgid "Types the command in the current tab without running it (Enter)"
+msgstr "Escribe el comando en la pestaña actual sin ejecutarlo (Intro)"
+
+#: src/nexoterminal/history_window.py:120
+#, python-brace-format
+msgid "{n} command from {file}"
+msgid_plural "{n} commands from {file}"
+msgstr[0] "{n} comandos de {file}"
+msgstr[1] "{n} comandos de {file}"
+
+#: src/nexoterminal/history_window.py:123
+#, python-brace-format
+msgid " · {n} hidden because it seems to contain passwords or keys"
+msgid_plural " · {n} hidden because they seem to contain passwords or keys"
+msgstr[0] " · {n} oculto por parecer contener contraseñas o claves"
+msgstr[1] " · {n} ocultos por parecer contener contraseñas o claves"
+
+#: src/nexoterminal/history_window.py:126
+msgid ""
+". Bash saves the history when each session closes: commands from open tabs "
+"will appear once those tabs are closed."
+msgstr ""
+". Bash guarda el historial al cerrar cada sesión: los comandos de pestañas "
+"abiertas aparecerán cuando se cierren."
+
+#: src/nexoterminal/history_window.py:152
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: src/nexoterminal/keybindings.py:15 src/nexoterminal/tabs.py:128
+#: src/nexoterminal/tabs.py:166 src/nexoterminal/window.py:916
+msgid "New tab"
+msgstr "Nueva pestaña"
+
+#: src/nexoterminal/keybindings.py:16 src/nexoterminal/tabs.py:167
+msgid "New window"
+msgstr "Nueva ventana"
+
+#: src/nexoterminal/keybindings.py:17 src/nexoterminal/tabs.py:37
+#: src/nexoterminal/window.py:919
+msgid "Close tab"
+msgstr "Cerrar pestaña"
+
+#: src/nexoterminal/keybindings.py:18
+msgid "Close window"
+msgstr "Cerrar ventana"
+
+#: src/nexoterminal/keybindings.py:20 src/nexoterminal/sidebar.py:30
+#: src/nexoterminal/sidebar.py:38 src/nexoterminal/window.py:907
+msgid "Paste"
+msgstr "Pegar"
+
+#: src/nexoterminal/keybindings.py:21 src/nexoterminal/launcher_editor.py:20
+#: src/nexoterminal/sidebar.py:31 src/nexoterminal/sidebar.py:38
+msgid "Find"
+msgstr "Buscar"
+
+#: src/nexoterminal/keybindings.py:22
+msgid "Find next"
+msgstr "Buscar siguiente"
+
+#: src/nexoterminal/keybindings.py:23
+msgid "Find previous"
+msgstr "Buscar anterior"
+
+#: src/nexoterminal/keybindings.py:24 src/nexoterminal/launchers.py:158
+#: src/nexoterminal/launchers.py:174 src/nexoterminal/sidebar.py:28
+#: src/nexoterminal/sidebar.py:37 src/nexoterminal/sidebar.py:103
+#: src/nexoterminal/sidebar.py:165 src/nexoterminal/window.py:911
+msgid "Clear screen"
+msgstr "Limpiar pantalla"
+
+#: src/nexoterminal/keybindings.py:26 src/nexoterminal/sidebar.py:166
+#: src/nexoterminal/window.py:912
+msgid "Clear scrollback"
+msgstr "Eliminar historial de desplazamiento"
+
+#: src/nexoterminal/keybindings.py:27 src/nexoterminal/window.py:69
+msgid "Show or hide the sidebar"
+msgstr "Mostrar u ocultar la barra lateral"
+
+#: src/nexoterminal/keybindings.py:28
+msgid "Next tab"
+msgstr "Pestaña siguiente"
+
+#: src/nexoterminal/keybindings.py:29
+msgid "Previous tab"
+msgstr "Pestaña anterior"
+
+#: src/nexoterminal/keybindings.py:30
+msgid "Move tab right"
+msgstr "Mover pestaña a la derecha"
+
+#: src/nexoterminal/keybindings.py:31
+msgid "Move tab left"
+msgstr "Mover pestaña a la izquierda"
+
+#: src/nexoterminal/keybindings.py:32
+msgid "Zoom in"
+msgstr "Aumentar tamaño"
+
+#: src/nexoterminal/keybindings.py:33
+msgid "Zoom out"
+msgstr "Reducir tamaño"
+
+#: src/nexoterminal/keybindings.py:34
+msgid "Normal size"
+msgstr "Tamaño normal"
+
+#: src/nexoterminal/keybindings.py:35
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#: src/nexoterminal/keybindings.py:38
+msgid "Favorite folders"
+msgstr "Directorios favoritos"
+
+#: src/nexoterminal/keybindings.py:39 src/nexoterminal/popovers.py:156
+#: src/nexoterminal/prefs_window.py:37 src/nexoterminal/sidebar.py:34
+#: src/nexoterminal/sidebar.py:39
+msgid "Quick launchers"
+msgstr "Accesos rápidos"
+
+#: src/nexoterminal/keybindings.py:40
+msgid "New quick launcher"
+msgstr "Nuevo acceso rápido"
+
+#: src/nexoterminal/keybindings.py:41 src/nexoterminal/window.py:917
+msgid "Duplicate tab"
+msgstr "Duplicar pestaña"
+
+#: src/nexoterminal/keybindings.py:42
+msgid "Rename tab"
+msgstr "Renombrar pestaña"
+
+#: src/nexoterminal/keybindings.py:43
+msgid "Save output as text"
+msgstr "Guardar la salida como texto"
+
+#: src/nexoterminal/keybindings.py:44
+msgid "Open the current folder in Nemo"
+msgstr "Abrir la carpeta actual en Nemo"
+
+#: src/nexoterminal/keybindings.py:46
+#, python-brace-format
+msgid "Switch to tab {n}"
+msgstr "Ir a la pestaña {n}"
+
+#: src/nexoterminal/keybindings.py:108
+msgid "The shortcut is not valid."
+msgstr "El atajo no es válido."
+
+#: src/nexoterminal/keybindings.py:121
+#, python-brace-format
+msgid "{key} is essential in the terminal and cannot be used as a shortcut."
+msgstr "{key} es imprescindible en el terminal y no puede usarse como atajo."
+
+#: src/nexoterminal/keybindings.py:123
+#, python-brace-format
+msgid ""
+"{key} has no Ctrl, Alt or Super: it would no longer reach the terminal "
+"(typing text or moving the cursor)."
+msgstr ""
+"{key} no lleva Ctrl, Alt ni Súper: dejaría de llegar al terminal (escribir "
+"texto o mover el cursor)."
+
+#: src/nexoterminal/keybindings.py:128
+#, python-brace-format
+msgid ""
+"{key} sends a control character used by the shell and programs (Ctrl+C "
+"interrupts, Ctrl+R searches…). Add Shift."
+msgstr ""
+"{key} envía un carácter de control que usan el shell y los programas (Ctrl+C "
+"interrumpe, Ctrl+R busca…). Añada Mayús."
+
+#: src/nexoterminal/keybindings.py:131
+#, python-brace-format
+msgid "{key} is used by Bash and editors (Alt+B, Alt+F…). Use Ctrl+Shift."
+msgstr "{key} lo usan Bash y los editores (Alt+B, Alt+F…). Use Ctrl+Mayús."
+
+#: src/nexoterminal/keybindings.py:137
+#, python-brace-format
+msgid "{key} is already assigned to “{action}”."
+msgstr "{key} ya está asignado a «{action}»."
+
+#: src/nexoterminal/launcher_editor.py:17
+msgid "Folder"
+msgstr "Carpeta"
+
+#: src/nexoterminal/launcher_editor.py:17 src/nexoterminal/prefs_window.py:32
+#: src/nexoterminal/window.py:467
+msgid "Terminal"
+msgstr "Terminal"
+
+#: src/nexoterminal/launcher_editor.py:18
+msgid "Assistant"
+msgstr "Asistente"
+
+#: src/nexoterminal/launcher_editor.py:18
+msgid "Clear"
+msgstr "Limpiar"
+
+#: src/nexoterminal/launcher_editor.py:18
+msgid "Code"
+msgstr "Código"
+
+#: src/nexoterminal/launcher_editor.py:18
+msgid "Update"
+msgstr "Actualizar"
+
+#: src/nexoterminal/launcher_editor.py:19
+msgid "Activity"
+msgstr "Actividad"
+
+#: src/nexoterminal/launcher_editor.py:19
+msgid "Package"
+msgstr "Paquete"
+
+#: src/nexoterminal/launcher_editor.py:19
+msgid "Server"
+msgstr "Servidor"
+
+#: src/nexoterminal/launcher_editor.py:20
+msgid "Favorite"
+msgstr "Favorito"
+
+#: src/nexoterminal/launcher_editor.py:20 src/nexoterminal/sidebar.py:38
+msgid "History"
+msgstr "Historial"
+
+#: src/nexoterminal/launcher_editor.py:20
+msgid "Quick"
+msgstr "Rápido"
+
+#: src/nexoterminal/launcher_editor.py:21
+msgctxt "launcher icon"
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/nexoterminal/launcher_editor.py:34
+msgid "Edit Quick Launcher"
+msgstr "Editar acceso rápido"
+
+#: src/nexoterminal/launcher_editor.py:34
+msgid "New Quick Launcher"
+msgstr "Nuevo acceso rápido"
+
+#: src/nexoterminal/launcher_editor.py:60
+msgid "Description"
+msgstr "Descripción"
+
+#: src/nexoterminal/launcher_editor.py:62
+msgid "Optional"
+msgstr "Opcional"
+
+#: src/nexoterminal/launcher_editor.py:79
+msgid "Icon"
+msgstr "Icono"
+
+#: src/nexoterminal/launcher_editor.py:94
+msgid "Optional (e.g. /proyectos or ~/work)"
+msgstr "Opcional (p. ej. /proyectos o ~/trabajo)"
+
+#: src/nexoterminal/launcher_editor.py:95 src/nexoterminal/prefs_window.py:410
+msgid "Choose…"
+msgstr "Elegir…"
+
+#: src/nexoterminal/launcher_editor.py:99
+msgid "Directory"
+msgstr "Directorio"
+
+#: src/nexoterminal/launcher_editor.py:106
+msgid "Mode"
+msgstr "Modo"
+
+#: src/nexoterminal/launcher_editor.py:112
+msgid "Ask for confirmation before running"
+msgstr "Pedir confirmación antes de ejecutar"
+
+#: src/nexoterminal/launcher_editor.py:116
+msgid "Show in the sidebar"
+msgstr "Mostrar en la barra lateral"
+
+#: src/nexoterminal/launcher_editor.py:155
+msgid "Choose working folder"
+msgstr "Elegir directorio de trabajo"
+
+#: src/nexoterminal/launcher_editor.py:157 src/nexoterminal/prefs_window.py:436
+msgid "Choose"
+msgstr "Elegir"
+
+#: src/nexoterminal/launcher_editor.py:194
+#, python-brace-format
+msgid ""
+"Warning: the folder {status}. It will not be created; it is checked when the "
+"launcher is used."
+msgstr ""
+"Aviso: el directorio {status}. No se creará; se comprobará al usar el acceso."
+
+#: src/nexoterminal/launchers.py:35
+msgid "Insert without running"
+msgstr "Insertar sin ejecutar"
+
+#: src/nexoterminal/launchers.py:36
+msgid "Run in the current terminal"
+msgstr "Ejecutar en la terminal actual"
+
+#: src/nexoterminal/launchers.py:37
+msgid "Open a new tab and run"
+msgstr "Abrir una pestaña nueva y ejecutar"
+
+#: src/nexoterminal/launchers.py:38
+msgid "Open a new tab in the folder"
+msgstr "Abrir una pestaña nueva en el directorio"
+
+#: src/nexoterminal/launchers.py:41
+msgid ""
+"Types the command on the command line. You decide whether to press Enter."
+msgstr ""
+"Escribe el comando en la línea de órdenes. Usted decide si pulsa Intro."
+
+#: src/nexoterminal/launchers.py:42
+msgid ""
+"Only if the shell is waiting for a command with an empty line; otherwise "
+"nothing is sent."
+msgstr ""
+"Solo si el shell está esperando una orden con la línea vacía; en otro caso "
+"no se envía nada."
+
+#: src/nexoterminal/launchers.py:44
+msgid "Opens a tab and runs the command when the shell is ready."
+msgstr "Abre una pestaña y ejecuta el comando cuando el shell esté listo."
+
+#: src/nexoterminal/launchers.py:45
+msgid ""
+"Opens a tab in the given folder. If there is a command, it is inserted "
+"without running it."
+msgstr ""
+"Abre una pestaña en el directorio indicado. Si hay comando, se inserta sin "
+"ejecutarlo."
+
+#: src/nexoterminal/launchers.py:82 src/nexoterminal/launchers.py:116
+msgid "The command is not text."
+msgstr "El comando no es texto."
+
+#: src/nexoterminal/launchers.py:84
+#, python-brace-format
+msgid "The command is longer than {limit} characters."
+msgstr "El comando supera {limit} caracteres."
+
+#: src/nexoterminal/launchers.py:86
+msgid "Enter a command."
+msgstr "Escriba un comando."
+
+#: src/nexoterminal/launchers.py:92
+msgid ""
+"The command contains control characters (such as Escape or Ctrl+C) that "
+"would act as keys."
+msgstr ""
+"El comando contiene caracteres de control (como Escape o Ctrl+C) que "
+"actuarían como teclas."
+
+#: src/nexoterminal/launchers.py:95
+msgid ""
+"In “insert” mode the command must fit on a single line (use “;” or “&&” to "
+"chain commands)."
+msgstr ""
+"En modo «insertar» el comando debe ocupar una sola línea (use «;» o «&&» "
+"para encadenar órdenes)."
+
+#: src/nexoterminal/launchers.py:103
+msgid "Invalid entry."
+msgstr "Entrada no válida."
+
+#: src/nexoterminal/launchers.py:108
+msgid "The name is missing."
+msgstr "Falta el nombre."
+
+#: src/nexoterminal/launchers.py:110
+#, python-brace-format
+msgid "The name is longer than {limit} characters."
+msgstr "El nombre supera {limit} caracteres."
+
+#: src/nexoterminal/launchers.py:113
+msgid "Unknown mode: {mode!r}."
+msgstr "Modo desconocido: {mode!r}."
+
+#: src/nexoterminal/launchers.py:124
+msgid "Invalid description."
+msgstr "Descripción no válida."
+
+#: src/nexoterminal/launchers.py:127
+msgid "Invalid folder."
+msgstr "Directorio no válido."
+
+#: src/nexoterminal/launchers.py:129
+msgid "Enter the folder for the new tab."
+msgstr "Indique el directorio de la pestaña nueva."
+
+#: src/nexoterminal/launchers.py:154 src/nexoterminal/launchers.py:170
+msgid "Go to the projects folder"
+msgstr "Ir a la carpeta de proyectos"
+
+#: src/nexoterminal/launchers.py:155 src/nexoterminal/launchers.py:171
+msgid "Go to the home folder"
+msgstr "Ir a la carpeta personal"
+
+#: src/nexoterminal/launchers.py:156 src/nexoterminal/launchers.py:172
+msgid "Start Claude Code"
+msgstr "Iniciar Claude Code"
+
+#: src/nexoterminal/launchers.py:157 src/nexoterminal/launchers.py:173
+msgid "Status of the current repository"
+msgstr "Estado del repositorio actual"
+
+#: src/nexoterminal/launchers.py:158 src/nexoterminal/launchers.py:174
+msgid "Clear the terminal screen"
+msgstr "Limpiar la pantalla del terminal"
+
+#: src/nexoterminal/launchers.py:159 src/nexoterminal/launchers.py:175
+msgid "Update package lists"
+msgstr "Actualizar información de repositorios"
+
+#: src/nexoterminal/launchers.py:160 src/nexoterminal/launchers.py:176
+msgid "Updates the package list (asks for your password)"
+msgstr "Actualiza la lista de paquetes (pedirá su contraseña)"
+
+#: src/nexoterminal/launchers.py:161 src/nexoterminal/launchers.py:177
+msgid "Memory used and available"
+msgstr "Memoria usada y disponible"
+
+#: src/nexoterminal/launchers.py:161 src/nexoterminal/launchers.py:177
+msgid "System status"
+msgstr "Estado del sistema"
+
+#: src/nexoterminal/launchers.py:291
+#, python-brace-format
+msgid "{name} (copy)"
+msgstr "{name} (copia)"
+
+#: src/nexoterminal/palettes.py:30
+msgid "Theme colors"
+msgstr "La del tema"
+
+#: src/nexoterminal/palettes.py:33
+msgid "Linux console"
+msgstr "Consola Linux"
+
+#: src/nexoterminal/palettes.py:34
+msgctxt "palette"
+msgid "Custom"
+msgstr "Personalizada"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Black"
+msgstr "Negro"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Blue"
+msgstr "Azul"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Green"
+msgstr "Verde"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Magenta"
+msgstr "Magenta"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Red"
+msgstr "Rojo"
+
+#: src/nexoterminal/palettes.py:38
+msgid "Yellow"
+msgstr "Amarillo"
+
+#: src/nexoterminal/palettes.py:39
+msgid "Cyan"
+msgstr "Cian"
+
+#: src/nexoterminal/palettes.py:39
+msgid "White"
+msgstr "Blanco"
+
+#: src/nexoterminal/popovers.py:91
+msgid "Click: open in a new tab."
+msgstr "Clic: abrir en una pestaña nueva."
+
+#: src/nexoterminal/popovers.py:93 src/nexoterminal/prefs_window.py:982
+msgid "No favorite folders."
+msgstr "No hay directorios favoritos."
+
+#: src/nexoterminal/popovers.py:94 src/nexoterminal/prefs_window.py:932
+msgid "Add Folder…"
+msgstr "Añadir carpeta…"
+
+#: src/nexoterminal/popovers.py:96 src/nexoterminal/popovers.py:169
+msgid "Manage…"
+msgstr "Administrar…"
+
+#: src/nexoterminal/popovers.py:117
+msgid ""
+"Go to this folder in the current tab (only if the shell is waiting for a "
+"command)"
+msgstr ""
+"Ir a esta carpeta en la pestaña actual (solo si el shell espera una orden)"
+
+#: src/nexoterminal/popovers.py:120
+msgid "Type “cd” in the current tab (without running it)"
+msgstr "Escribir «cd» en la pestaña actual (sin ejecutar)"
+
+#: src/nexoterminal/popovers.py:137
+msgid "Inserts without running"
+msgstr "Inserta sin ejecutar"
+
+#: src/nexoterminal/popovers.py:138
+msgid "Runs here"
+msgstr "Ejecuta aquí"
+
+#: src/nexoterminal/popovers.py:139
+msgid "Runs in a new tab"
+msgstr "Ejecuta en pestaña nueva"
+
+#: src/nexoterminal/popovers.py:140
+msgid "Opens a new tab"
+msgstr "Abre pestaña nueva"
+
+#: src/nexoterminal/popovers.py:165
+msgid "No quick launchers yet."
+msgstr "Todavía no hay accesos rápidos."
+
+#: src/nexoterminal/popovers.py:166 src/nexoterminal/prefs_window.py:854
+msgid "New Launcher…"
+msgstr "Nuevo acceso…"
+
+#: src/nexoterminal/popovers.py:167
+msgid "Create a quick launcher"
+msgstr "Crear un acceso rápido"
+
+#: src/nexoterminal/popovers.py:185 src/nexoterminal/prefs_window.py:887
+msgid "Edit"
+msgstr "Editar"
+
+#: src/nexoterminal/popovers.py:193
+msgid " · with confirmation"
+msgstr " · con confirmación"
+
+#: src/nexoterminal/popovers.py:203 src/nexoterminal/sidebar.py:41
+msgid "Settings"
+msgstr "Configuración"
+
+#: src/nexoterminal/popovers.py:206
+msgid "Text size"
+msgstr "Tamaño del texto"
+
+#: src/nexoterminal/popovers.py:207
+msgid "Smaller  (Ctrl+−)"
+msgstr "Reducir  (Ctrl+−)"
+
+#: src/nexoterminal/popovers.py:211
+msgid "Normal size  (Ctrl+0)"
+msgstr "Tamaño normal  (Ctrl+0)"
+
+#: src/nexoterminal/popovers.py:213
+msgid "Larger  (Ctrl++)"
+msgstr "Aumentar  (Ctrl++)"
+
+#: src/nexoterminal/popovers.py:218
+msgid "Sidebar  (Ctrl+Shift+B)"
+msgstr "Barra lateral  (Ctrl+Mayús+B)"
+
+#: src/nexoterminal/popovers.py:219
+msgid "Preferences…  (Ctrl+,)"
+msgstr "Preferencias…  (Ctrl+,)"
+
+#: src/nexoterminal/popovers.py:221
+msgid "About NexoTerminal"
+msgstr "Acerca de NexoTerminal"
+
+#: src/nexoterminal/preferences.py:41
+msgid "true/false expected"
+msgstr "se esperaba verdadero/falso"
+
+#: src/nexoterminal/preferences.py:48
+msgid "value not allowed: {value!r}"
+msgstr "valor no permitido: {value!r}"
+
+#: src/nexoterminal/preferences.py:55
+msgid "a number was expected"
+msgstr "se esperaba un número"
+
+#: src/nexoterminal/preferences.py:57
+#, python-brace-format
+msgid "out of range ({low}–{high})"
+msgstr "fuera de rango ({low}–{high})"
+
+#: src/nexoterminal/preferences.py:65
+msgid "a #rrggbb color was expected"
+msgstr "se esperaba un color #rrggbb"
+
+#: src/nexoterminal/preferences.py:77
+msgid "invalid text"
+msgstr "texto no válido"
+
+#: src/nexoterminal/preferences.py:84
+msgid "font size out of range (4–72)"
+msgstr "tamaño de fuente fuera de rango (4–72)"
+
+#: src/nexoterminal/preferences.py:90
+msgid "the palette must have 16 colors"
+msgstr "la paleta debe tener 16 colores"
+
+#: src/nexoterminal/preferences.py:99
+msgid "a language code was expected"
+msgstr "se esperaba un código de idioma"
+
+#: src/nexoterminal/preferences.py:106
+msgid "a color scheme was expected"
+msgstr "se esperaba un esquema de colores"
+
+#: src/nexoterminal/preferences.py:115
+msgid "a list of tools was expected"
+msgstr "se esperaba una lista de herramientas"
+
+#: src/nexoterminal/preferences.py:131
+msgid "a dictionary of shortcuts was expected"
+msgstr "se esperaba un diccionario de atajos"
+
+#: src/nexoterminal/prefs_window.py:31
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: src/nexoterminal/prefs_window.py:34
+msgid "Interface"
+msgstr "Interfaz"
+
+#: src/nexoterminal/prefs_window.py:35
+msgid "Autocompletion"
+msgstr "Autocompletado"
+
+#: src/nexoterminal/prefs_window.py:36
+msgid "Prompt"
+msgstr "Prompt"
+
+#: src/nexoterminal/prefs_window.py:117
+msgid "Export…"
+msgstr "Exportar…"
+
+#: src/nexoterminal/prefs_window.py:117
+msgid "Import…"
+msgstr "Importar…"
+
+#: src/nexoterminal/prefs_window.py:122
+msgid "Close Preferences (Esc). Changes are already applied."
+msgstr "Cerrar Preferencias (Esc). Los cambios ya están aplicados."
+
+#: src/nexoterminal/prefs_window.py:125
+msgid "Restore Defaults…"
+msgstr "Restaurar valores predeterminados…"
+
+#: src/nexoterminal/prefs_window.py:250
+msgid "Theme"
+msgstr "Tema"
+
+#: src/nexoterminal/prefs_window.py:251
+msgid "Interface theme"
+msgstr "Tema de la interfaz"
+
+#: src/nexoterminal/prefs_window.py:252
+msgid "Dark"
+msgstr "Oscuro"
+
+#: src/nexoterminal/prefs_window.py:252
+msgid "Light"
+msgstr "Claro"
+
+#: src/nexoterminal/prefs_window.py:253
+msgid "System"
+msgstr "Del sistema"
+
+#: src/nexoterminal/prefs_window.py:255
+msgid "Text"
+msgstr "Texto"
+
+#: src/nexoterminal/prefs_window.py:277
+msgid "Use the system monospace font"
+msgstr "Usar la fuente monoespaciada del sistema"
+
+#: src/nexoterminal/prefs_window.py:278
+msgid "Monospace font"
+msgstr "Fuente monoespaciada"
+
+#: src/nexoterminal/prefs_window.py:280
+msgid "Standard (the font above)"
+msgstr "Estándar (la fuente indicada arriba)"
+
+#: src/nexoterminal/prefs_window.py:281
+msgid "Classic CMD (MS-DOS look)"
+msgstr "CMD clásico (estética MS-DOS)"
+
+#: src/nexoterminal/prefs_window.py:282
+msgid "Font profile"
+msgstr "Perfil tipográfico"
+
+#: src/nexoterminal/prefs_window.py:285
+#, python-brace-format
+msgid "Classic CMD uses “{font}” ({source})."
+msgstr "CMD clásico usa «{font}» ({source})."
+
+#: src/nexoterminal/prefs_window.py:287
+#, python-brace-format
+msgid ""
+"Classic CMD: no compatible pixel font is installed (PxPlus/Px437 IBM VGA, "
+"Terminus); “{font}” is used as an approximation. Installing one of them in "
+"~/.local/share/fonts enables it with no other changes."
+msgstr ""
+"CMD clásico: no hay instalada ninguna fuente pixelada compatible (PxPlus/"
+"Px437 IBM VGA, Terminus); se usa «{font}» como aproximación. Instalar una de "
+"ellas en ~/.local/share/fonts la activa sin más cambios."
+
+#: src/nexoterminal/prefs_window.py:301
+msgid "Font size"
+msgstr "Tamaño de fuente"
+
+#: src/nexoterminal/prefs_window.py:302
+msgid "Show bold text in bright colors"
+msgstr "Texto en negrita con colores brillantes"
+
+#: src/nexoterminal/prefs_window.py:305
+msgid "Colors"
+msgstr "Colores"
+
+#: src/nexoterminal/prefs_window.py:306
+msgid "Color scheme"
+msgstr "Esquema de colores"
+
+#: src/nexoterminal/prefs_window.py:311
+msgid "Background color"
+msgstr "Color de fondo"
+
+#: src/nexoterminal/prefs_window.py:311
+msgid "Text color"
+msgstr "Color del texto"
+
+#: src/nexoterminal/prefs_window.py:312
+msgid "Cursor color"
+msgstr "Color del cursor"
+
+#: src/nexoterminal/prefs_window.py:317
+msgid "ANSI colors"
+msgstr "Colores ANSI"
+
+#: src/nexoterminal/prefs_window.py:318
+msgid ""
+"Changing a color switches to the Custom scheme, which keeps the other "
+"colors. The scheme does not change the font or the interface theme."
+msgstr ""
+"Al cambiar un color se pasa al esquema Personalizado, que conserva los demás "
+"colores. El esquema no cambia la fuente ni el tema de la interfaz."
+
+#: src/nexoterminal/prefs_window.py:321
+msgid "Cursor"
+msgstr "Cursor"
+
+#: src/nexoterminal/prefs_window.py:322
+msgid "Shape"
+msgstr "Forma"
+
+#: src/nexoterminal/prefs_window.py:323
+msgid "Block"
+msgstr "Bloque"
+
+#: src/nexoterminal/prefs_window.py:323
+msgid "I-beam"
+msgstr "Barra vertical"
+
+#: src/nexoterminal/prefs_window.py:323
+msgid "Underline"
+msgstr "Subrayado"
+
+#: src/nexoterminal/prefs_window.py:324
+msgid "Blinking"
+msgstr "Parpadeo"
+
+#: src/nexoterminal/prefs_window.py:325
+msgid "Follow the system"
+msgstr "Según el sistema"
+
+#: src/nexoterminal/prefs_window.py:325
+msgid "Off"
+msgstr "Desactivado"
+
+#: src/nexoterminal/prefs_window.py:325
+msgid "On"
+msgstr "Activado"
+
+#: src/nexoterminal/prefs_window.py:327
+msgid "Transparency"
+msgstr "Transparencia"
+
+#: src/nexoterminal/prefs_window.py:338
+msgid "Terminal background opacity"
+msgstr "Opacidad del fondo del terminal"
+
+#: src/nexoterminal/prefs_window.py:339
+msgid ""
+"Only the terminal area becomes translucent; the title bar and the sidebar "
+"stay opaque."
+msgstr ""
+"Solo el área del terminal se vuelve translúcida; la barra de título y la "
+"barra lateral permanecen opacas."
+
+#: src/nexoterminal/prefs_window.py:341
+msgid "Not available: the window manager is not using compositing."
+msgstr "No disponible: el gestor de ventanas no está usando composición."
+
+#: src/nexoterminal/prefs_window.py:350
+#, python-brace-format
+msgid "Bright {color}"
+msgstr "{color} brillante"
+
+#: src/nexoterminal/prefs_window.py:403
+msgid "Startup"
+msgstr "Inicio"
+
+#: src/nexoterminal/prefs_window.py:404 src/nexoterminal/prefs_window.py:434
+msgid "Initial folder"
+msgstr "Directorio inicial"
+
+#: src/nexoterminal/prefs_window.py:405
+msgid "Where NexoTerminal is opened from"
+msgstr "Desde donde se abre NexoTerminal"
+
+#: src/nexoterminal/prefs_window.py:406 src/nexoterminal/prefs_window.py:680
+#: src/nexoterminal/prompt.py:33 src/nexoterminal/schemes.py:137
+msgid "Custom"
+msgstr "Personalizado"
+
+#: src/nexoterminal/prefs_window.py:413
+msgid "Custom folder"
+msgstr "Directorio personalizado"
+
+#: src/nexoterminal/prefs_window.py:423
+#, python-brace-format
+msgid ""
+"The folder {status}: the home folder will be used until it is available."
+msgstr ""
+"El directorio {status}: se usará la carpeta personal hasta que esté "
+"disponible."
+
+#: src/nexoterminal/prefs_window.py:444
+msgid "Scrollback"
+msgstr "Historial de desplazamiento"
+
+#: src/nexoterminal/prefs_window.py:452
+msgid "Maximum lines"
+msgstr "Líneas máximas"
+
+#: src/nexoterminal/prefs_window.py:453
+msgid "Unlimited"
+msgstr "Sin límite"
+
+#: src/nexoterminal/prefs_window.py:454
+msgid ""
+"VTE stores the scrollback compressed; without a limit it can grow a lot."
+msgstr "VTE guarda el historial comprimido; sin límite puede crecer mucho."
+
+#: src/nexoterminal/prefs_window.py:456
+msgid "Tabs"
+msgstr "Pestañas"
+
+#: src/nexoterminal/prefs_window.py:457
+msgid "Folder for new tabs"
+msgstr "Directorio de las pestañas nuevas"
+
+#: src/nexoterminal/prefs_window.py:458
+msgid "The current tab’s folder"
+msgstr "El de la pestaña actual"
+
+#: src/nexoterminal/prefs_window.py:459
+msgid "The initial folder"
+msgstr "El directorio inicial"
+
+#: src/nexoterminal/prefs_window.py:461
+msgid "Position of new tabs"
+msgstr "Posición de las pestañas nuevas"
+
+#: src/nexoterminal/prefs_window.py:462
+msgid "At the end"
+msgstr "Al final"
+
+#: src/nexoterminal/prefs_window.py:462
+msgid "Next to the current one"
+msgstr "Junto a la actual"
+
+#: src/nexoterminal/prefs_window.py:463
+msgid "Confirm before closing sessions with running processes"
+msgstr "Confirmar al cerrar sesiones con procesos activos"
+
+#: src/nexoterminal/prefs_window.py:466
+msgid "Copy and paste"
+msgstr "Copiar y pegar"
+
+#: src/nexoterminal/prefs_window.py:467
+msgid "Copy on select"
+msgstr "Copiar al seleccionar"
+
+#: src/nexoterminal/prefs_window.py:468
+msgid "Paste with the middle button"
+msgstr "Pegar con el botón central"
+
+#: src/nexoterminal/prefs_window.py:469
+msgid "Pastes the primary selection (X11 standard)."
+msgstr "Pega la selección primaria (estándar de X11)."
+
+#: src/nexoterminal/prefs_window.py:471
+msgid "Other"
+msgstr "Otros"
+
+#: src/nexoterminal/prefs_window.py:472
+msgid "Audible bell"
+msgstr "Timbre audible"
+
+#: src/nexoterminal/prefs_window.py:473
+msgid "Hide commands that may contain passwords in the history"
+msgstr "Ocultar en el historial comandos con posibles contraseñas"
+
+#: src/nexoterminal/prefs_window.py:482
+msgid "Action"
+msgstr "Acción"
+
+#: src/nexoterminal/prefs_window.py:487
+msgid "Shortcut"
+msgstr "Atajo"
+
+#: src/nexoterminal/prefs_window.py:495
+msgid ""
+"Click a shortcut and press the new key combination. Backspace turns it off. "
+"Keys the terminal needs (Ctrl+C, Ctrl+R, Alt+B…) are not allowed."
+msgstr ""
+"Haga clic en un atajo y pulse la nueva combinación. Retroceso lo desactiva. "
+"No se admiten teclas que el terminal necesita (Ctrl+C, Ctrl+R, Alt+B…)."
+
+#: src/nexoterminal/prefs_window.py:500
+msgid "Reset selected"
+msgstr "Restablecer el seleccionado"
+
+#: src/nexoterminal/prefs_window.py:502
+msgid "Reset all"
+msgstr "Restablecer todos"
+
+#: src/nexoterminal/prefs_window.py:516
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: src/nexoterminal/prefs_window.py:550
+msgid "Language"
+msgstr "Idioma"
+
+#: src/nexoterminal/prefs_window.py:551
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
+#: src/nexoterminal/prefs_window.py:554
+msgid ""
+"The language is applied when NexoTerminal starts. It only changes the "
+"interface: terminals and their programs keep the system language."
+msgstr ""
+"El idioma se aplica al iniciar NexoTerminal. Solo cambia la interfaz: las "
+"terminales y sus programas conservan el idioma del sistema."
+
+#: src/nexoterminal/prefs_window.py:557
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: src/nexoterminal/prefs_window.py:558
+msgid "Show the sidebar"
+msgstr "Mostrar la barra lateral"
+
+#: src/nexoterminal/prefs_window.py:559
+msgid "Position"
+msgstr "Posición"
+
+#: src/nexoterminal/prefs_window.py:560
+msgid "Left"
+msgstr "Izquierda"
+
+#: src/nexoterminal/prefs_window.py:560
+msgid "Right"
+msgstr "Derecha"
+
+#: src/nexoterminal/prefs_window.py:561
+msgid "Icon size"
+msgstr "Tamaño de los iconos"
+
+#: src/nexoterminal/prefs_window.py:562
+msgid "Large"
+msgstr "Grande"
+
+#: src/nexoterminal/prefs_window.py:562
+msgid "Normal"
+msgstr "Normal"
+
+#: src/nexoterminal/prefs_window.py:562
+msgid "Small"
+msgstr "Pequeño"
+
+#: src/nexoterminal/prefs_window.py:563
+msgid "Tools"
+msgstr "Herramientas"
+
+#: src/nexoterminal/prefs_window.py:564
+msgid ""
+"Check the visible tools and sort them with the arrows. Settings always stays "
+"at the bottom."
+msgstr ""
+"Marque las herramientas visibles y ordénelas con las flechas. Configuración "
+"permanece siempre al pie."
+
+#: src/nexoterminal/prefs_window.py:570
+msgid "Tabs and window"
+msgstr "Pestañas y ventana"
+
+#: src/nexoterminal/prefs_window.py:571
+msgid "Show tabs with a single session"
+msgstr "Mostrar las pestañas con una sola sesión"
+
+#: src/nexoterminal/prefs_window.py:572
+msgid "Remember size, position and maximized state"
+msgstr "Recordar tamaño, posición y estado maximizado"
+
+#: src/nexoterminal/prefs_window.py:574
+msgid "Status bar"
+msgstr "Barra de estado"
+
+#: src/nexoterminal/prefs_window.py:575
+msgid "Show the bottom status bar"
+msgstr "Mostrar la barra de estado inferior"
+
+#: src/nexoterminal/prefs_window.py:580
+msgid "Message duration (seconds)"
+msgstr "Duración de los mensajes (segundos)"
+
+#: src/nexoterminal/prefs_window.py:588
+msgid "English (Default)"
+msgstr "English (predeterminado)"
+
+#: src/nexoterminal/prefs_window.py:590
+#, python-brace-format
+msgid "System language ({language})"
+msgstr "Idioma del sistema ({language})"
+
+#: src/nexoterminal/prefs_window.py:608
+msgid "Restart required to apply the selected language."
+msgstr "Es necesario reiniciar para aplicar el idioma seleccionado."
+
+#: src/nexoterminal/prefs_window.py:635
+msgid "Suggestions while typing"
+msgstr "Sugerencias mientras se escribe"
+
+#: src/nexoterminal/prefs_window.py:636
+msgid ""
+"Only in NexoTerminal Bash sessions and only while the shell shows its "
+"prompt. Never during passwords, sudo, ssh, editors or other programs. "
+"Accepting a suggestion types it on the line: it never runs it. Tab is still "
+"Bash completion."
+msgstr ""
+"Solo en sesiones de Bash de NexoTerminal y solo cuando el shell muestra su "
+"prompt. Nunca durante contraseñas, sudo, ssh, editores ni otros programas. "
+"Aceptar una sugerencia la escribe en la línea: nunca la ejecuta. Tab sigue "
+"siendo el completado de Bash."
+
+#: src/nexoterminal/prefs_window.py:640
+msgid "Turn on autocompletion"
+msgstr "Activar el autocompletado"
+
+#: src/nexoterminal/prefs_window.py:641
+msgid "Gray predictive text (→ or End to accept)"
+msgstr "Texto predictivo en gris (→ o Fin para aceptar)"
+
+#: src/nexoterminal/prefs_window.py:643
+msgid "Match menu (↓ to choose, Enter to insert)"
+msgstr "Menú de coincidencias (↓ para elegir, Intro para insertar)"
+
+#: src/nexoterminal/prefs_window.py:649
+msgid "Maximum items in the menu"
+msgstr "Máximo de opciones en el menú"
+
+#: src/nexoterminal/prefs_window.py:650
+msgid "Suggestion sources"
+msgstr "Fuentes de sugerencias"
+
+#: src/nexoterminal/prefs_window.py:651
+msgid "Command history"
+msgstr "Historial de órdenes"
+
+#: src/nexoterminal/prefs_window.py:652
+msgid "Commands, aliases and functions"
+msgstr "Órdenes, alias y funciones"
+
+#: src/nexoterminal/prefs_window.py:653
+msgid "Files and folders"
+msgstr "Archivos y carpetas"
+
+#: src/nexoterminal/prefs_window.py:654
+msgid ""
+"History lines that seem to contain passwords or tokens are left out. It is a "
+"heuristic filter: it cannot guarantee to detect every secret."
+msgstr ""
+"Del historial se excluyen las líneas que parecen contener contraseñas o "
+"tokens. Es un filtro heurístico: no garantiza detectar todos los secretos."
+
+#: src/nexoterminal/prefs_window.py:662
+msgid "Prompt of NexoTerminal sessions"
+msgstr "Prompt de las sesiones de NexoTerminal"
+
+#: src/nexoterminal/prefs_window.py:663
+msgid ""
+"Visual change only: it does not change the user, the computer name or ~/."
+"bashrc. It is applied at once in tabs waiting at the prompt, keeping "
+"anything half-typed, without running anything. If a program is running, it "
+"appears at the next prompt; nothing is ever interrupted."
+msgstr ""
+"Cambio solo visual: no modifica el usuario, el nombre del equipo ni ~/."
+"bashrc. Se aplica al momento en las pestañas que esperan en el prompt, "
+"conservando lo que esté a medio escribir, sin ejecutar nada. Si hay un "
+"programa en curso, aparece en el siguiente prompt; nunca se interrumpe nada."
+
+#: src/nexoterminal/prefs_window.py:671
+msgid "Profile"
+msgstr "Perfil"
+
+#: src/nexoterminal/prefs_window.py:682
+msgid "Show the user"
+msgstr "Mostrar el usuario"
+
+#: src/nexoterminal/prefs_window.py:683
+msgid "Displayed user name"
+msgstr "Nombre visible del usuario"
+
+#: src/nexoterminal/prefs_window.py:684 src/nexoterminal/prefs_window.py:688
+msgid "(real name)"
+msgstr "(nombre real)"
+
+#: src/nexoterminal/prefs_window.py:686
+msgid "Show the computer"
+msgstr "Mostrar el equipo"
+
+#: src/nexoterminal/prefs_window.py:687
+msgid "Displayed computer name"
+msgstr "Nombre visible del equipo"
+
+#: src/nexoterminal/prefs_window.py:699
+msgid "Final symbol"
+msgstr "Símbolo final"
+
+#: src/nexoterminal/prefs_window.py:700
+msgid "Two-line prompt"
+msgstr "Prompt de dos líneas"
+
+#: src/nexoterminal/prefs_window.py:701
+msgid "Computer color"
+msgstr "Color del equipo"
+
+#: src/nexoterminal/prefs_window.py:701
+msgid "User color"
+msgstr "Color del usuario"
+
+#: src/nexoterminal/prefs_window.py:702
+msgid "Path color"
+msgstr "Color de la ruta"
+
+#: src/nexoterminal/prefs_window.py:703
+msgid "Symbol color"
+msgstr "Color del símbolo"
+
+#: src/nexoterminal/prefs_window.py:705
+msgid "Restore the original prompt"
+msgstr "Restaurar el prompt original"
+
+#: src/nexoterminal/prefs_window.py:787
+msgid "User’s original prompt (defined by ~/.bashrc)"
+msgstr "Prompt original del usuario (definido por ~/.bashrc)"
+
+#: src/nexoterminal/prefs_window.py:814 src/nexoterminal/prefs_window.py:890
+#: src/nexoterminal/prefs_window.py:967
+msgid "Move up"
+msgstr "Subir"
+
+#: src/nexoterminal/prefs_window.py:815 src/nexoterminal/prefs_window.py:892
+#: src/nexoterminal/prefs_window.py:969
+msgid "Move down"
+msgstr "Bajar"
+
+#: src/nexoterminal/prefs_window.py:843
+msgid ""
+"Launchers are inserted without running unless you choose another mode. "
+"Nothing runs when NexoTerminal starts or when importing."
+msgstr ""
+"Los accesos se insertan sin ejecutarse salvo que elija otro modo. Nada se "
+"ejecuta al iniciar NexoTerminal ni al importar."
+
+#: src/nexoterminal/prefs_window.py:857
+msgid "Restore Examples…"
+msgstr "Restaurar ejemplos…"
+
+#: src/nexoterminal/prefs_window.py:879
+msgid "  · sidebar"
+msgstr "  · barra lateral"
+
+#: src/nexoterminal/prefs_window.py:889
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#: src/nexoterminal/prefs_window.py:894 src/nexoterminal/prefs_window.py:912
+#: src/nexoterminal/prefs_window.py:971
+msgid "Delete"
+msgstr "Eliminar"
+
+#: src/nexoterminal/prefs_window.py:905
+msgid "No quick launchers."
+msgstr "No hay accesos rápidos."
+
+#: src/nexoterminal/prefs_window.py:911
+#, python-brace-format
+msgid "Delete “{name}”?"
+msgstr "¿Eliminar «{name}»?"
+
+#: src/nexoterminal/prefs_window.py:912
+msgid "The quick launcher will be deleted."
+msgstr "El acceso rápido se eliminará."
+
+#: src/nexoterminal/prefs_window.py:916
+msgid "Restore the example launchers?"
+msgstr "¿Restaurar los accesos de ejemplo?"
+
+#: src/nexoterminal/prefs_window.py:917
+msgid "All current quick launchers will be replaced with the examples."
+msgstr "Se sustituirán todos los accesos rápidos actuales por los ejemplos."
+
+#: src/nexoterminal/prefs_window.py:924
+msgid ""
+"Paths are saved as typed (symbolic links such as /proyectos are kept). "
+"Folders are never created."
+msgstr ""
+"Las rutas se guardan tal como se escriben (se conservan los enlaces "
+"simbólicos como /proyectos). Nunca se crean carpetas."
+
+#: src/nexoterminal/prefs_window.py:965
+msgid "Edit name and path"
+msgstr "Editar nombre y ruta"
+
+#: src/nexoterminal/prefs_window.py:988
+#, python-brace-format
+msgid "Remove “{name}” from favorites?"
+msgstr "¿Quitar «{name}» de favoritos?"
+
+#: src/nexoterminal/prefs_window.py:990
+msgid "The folder is not changed; it is only removed from the list."
+msgstr "La carpeta no se modifica; solo se quita de la lista."
+
+#: src/nexoterminal/prefs_window.py:991
+msgid "Remove"
+msgstr "Quitar"
+
+#: src/nexoterminal/prompt.py:29
+msgid "User’s original"
+msgstr "Original del usuario"
+
+#: src/nexoterminal/prompt.py:30
+msgid "Classic Linux"
+msgstr "Linux clásico"
+
+#: src/nexoterminal/prompt.py:31
+msgid "Minimal"
+msgstr "Minimalista"
+
+#: src/nexoterminal/prompt.py:37
+msgid "Short (~/proyectos)"
+msgstr "Abreviada (~/proyectos)"
+
+#: src/nexoterminal/prompt.py:38
+msgid "Full (/home/user/proyectos)"
+msgstr "Completa (/home/usuario/proyectos)"
+
+#: src/nexoterminal/prompt.py:39
+msgid "Current folder only"
+msgstr "Solo la carpeta actual"
+
+#: src/nexoterminal/prompt.py:61
+msgid "The text"
+msgstr "El texto"
+
+#: src/nexoterminal/prompt.py:63
+#, python-brace-format
+msgid "{field} must be text."
+msgstr "{field} debe ser texto."
+
+#: src/nexoterminal/prompt.py:65
+#, python-brace-format
+msgid "{field} allows at most {limit} characters."
+msgstr "{field} admite como máximo {limit} caracteres."
+
+#: src/nexoterminal/prompt.py:69
+#, python-brace-format
+msgid "{field} cannot contain “{char}”: Bash would interpret it."
+msgstr "{field} no puede contener «{char}»: Bash lo interpretaría."
+
+#: src/nexoterminal/prompt.py:73
+#, python-brace-format
+msgid "{field} cannot contain control characters."
+msgstr "{field} no puede contener caracteres de control."
+
+#: src/nexoterminal/prompt.py:80
+msgid "The symbol"
+msgstr "El símbolo"
+
+#: src/nexoterminal/prompt.py:82
+msgid "The symbol cannot be empty."
+msgstr "El símbolo no puede estar vacío."
+
+#: src/nexoterminal/prompt.py:152
+msgid "The user name"
+msgstr "El nombre de usuario"
+
+#: src/nexoterminal/prompt.py:153
+msgid "The computer name"
+msgstr "El nombre del equipo"
+
+#: src/nexoterminal/prompt.py:156
+msgid "Invalid path style."
+msgstr "Estilo de ruta no válido."
+
+#: src/nexoterminal/readiness.py:49
+msgid "The shell is waiting for a command."
+msgstr "El shell está esperando una orden."
+
+#: src/nexoterminal/readiness.py:50
+msgid "There is text on the command line or an unfinished command."
+msgstr "Hay texto escrito en la línea de órdenes o un comando sin terminar."
+
+#: src/nexoterminal/readiness.py:51
+msgid "The shell is running a command or waiting for input."
+msgstr "El shell está ejecutando una orden o esperando datos."
+
+#: src/nexoterminal/readiness.py:52
+msgid "A password is being requested."
+msgstr "Se está pidiendo una contraseña."
+
+#: src/nexoterminal/readiness.py:53
+msgid "A program is running in the foreground."
+msgstr "Hay un programa en ejecución en primer plano."
+
+#: src/nexoterminal/readiness.py:54
+msgid "The session state cannot be checked."
+msgstr "No se puede comprobar el estado de la sesión."
+
+#: src/nexoterminal/scheme_preview.py:28
+msgctxt "prompt preview"
+msgid "user"
+msgstr "usuario"
+
+#: src/nexoterminal/scheme_preview.py:29
+msgctxt "prompt preview"
+msgid "computer"
+msgstr "equipo"
+
+#: src/nexoterminal/scheme_preview.py:31
+msgctxt "prompt preview"
+msgid "project"
+msgstr "proyecto"
+
+#: src/nexoterminal/scheme_preview.py:43
+msgid "build.sh"
+msgstr "compilar.sh"
+
+#: src/nexoterminal/scheme_preview.py:44
+msgid "More information: "
+msgstr "Más información: "
+
+#: src/nexoterminal/scheme_preview.py:45
+msgid " 2 GB left"
+msgstr " quedan 2 GB libres"
+
+#: src/nexoterminal/scheme_preview.py:45
+msgid "warning:"
+msgstr "advertencia:"
+
+#: src/nexoterminal/scheme_preview.py:46
+msgid " “data.txt” does not exist"
+msgstr " no existe «datos.txt»"
+
+#: src/nexoterminal/scheme_preview.py:46
+msgid "error:"
+msgstr "error:"
+
+#: src/nexoterminal/search.py:32
+msgid "Search the output"
+msgstr "Buscar en la salida"
+
+#: src/nexoterminal/search.py:37
+msgid "Match case"
+msgstr "Distinguir mayúsculas y minúsculas"
+
+#: src/nexoterminal/search.py:38
+msgid "Regular expression"
+msgstr "Expresión regular"
+
+#: src/nexoterminal/search.py:40
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/nexoterminal/search.py:41
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/nexoterminal/search.py:42
+msgid "Close search  (Esc)"
+msgstr "Cerrar búsqueda  (Esc)"
+
+#: src/nexoterminal/search.py:92
+#, python-brace-format
+msgid "Invalid expression: {error}"
+msgstr "Expresión no válida: {error}"
+
+#: src/nexoterminal/session.py:115
+msgid "invalid PID"
+msgstr "PID no válido"
+
+#: src/nexoterminal/session.py:116
+#, python-brace-format
+msgid "NexoTerminal: could not start the shell: {error}"
+msgstr "NexoTerminal: no se pudo iniciar el shell: {error}"
+
+#: src/nexoterminal/sidebar.py:27 src/nexoterminal/sidebar.py:37
+msgid "New terminal"
+msgstr "Nueva terminal"
+
+#: src/nexoterminal/sidebar.py:33
+msgid "Projects and favorite folders"
+msgstr "Proyectos y directorios favoritos"
+
+#: src/nexoterminal/sidebar.py:103
+msgid "Right-click: more options"
+msgstr "Clic derecho: más opciones"
+
+#: src/nexoterminal/statusbar.py:23
+msgid "Ready"
+msgstr "Listo"
+
+#: src/nexoterminal/statusbar.py:24
+msgid "Text copied"
+msgstr "Texto copiado"
+
+#: src/nexoterminal/statusbar.py:25
+msgid "Text pasted"
+msgstr "Texto pegado"
+
+#: src/nexoterminal/statusbar.py:26
+msgid "Command inserted"
+msgstr "Comando insertado"
+
+#: src/nexoterminal/statusbar.py:27
+msgid "Command sent to the terminal"
+msgstr "Comando enviado a la terminal"
+
+#: src/nexoterminal/statusbar.py:28
+msgid "Screen cleared"
+msgstr "Pantalla limpiada"
+
+#: src/nexoterminal/statusbar.py:29
+msgid "Scrollback cleared"
+msgstr "Historial de desplazamiento eliminado"
+
+#: src/nexoterminal/statusbar.py:30
+msgid "New tab opened"
+msgstr "Nueva pestaña abierta"
+
+#: src/nexoterminal/statusbar.py:31
+msgid "Tab closed"
+msgstr "Pestaña cerrada"
+
+#: src/nexoterminal/statusbar.py:32
+msgid "Preferences saved"
+msgstr "Preferencias guardadas"
+
+#: src/nexoterminal/statusbar.py:33
+msgid "Quick launcher created"
+msgstr "Acceso rápido creado"
+
+#: src/nexoterminal/statusbar.py:34
+msgid "Favorite folder added"
+msgstr "Directorio favorito añadido"
+
+#: src/nexoterminal/statusbar.py:37
+msgid "Path not available"
+msgstr "Ruta no disponible"
+
+#: src/nexoterminal/statusbar.py:38
+msgid "Session busy"
+msgstr "Sesión ocupada"
+
+#: src/nexoterminal/statusbar.py:39
+msgid "Action blocked for safety"
+msgstr "Acción bloqueada por seguridad"
+
+#: src/nexoterminal/statusbar.py:40
+msgid "Cancelled"
+msgstr "Operación cancelada"
+
+#: src/nexoterminal/statusbar.py:41
+msgid "Output saved"
+msgstr "Salida guardada"
+
+#: src/nexoterminal/statusbar.py:42
+msgid "Tab renamed"
+msgstr "Pestaña renombrada"
+
+#: src/nexoterminal/statusbar.py:43
+msgid "Clear screen is only available at the shell prompt"
+msgstr "Limpiar pantalla no disponible fuera del prompt del shell"
+
+#: src/nexoterminal/statusbar.py:44
+msgid "New window opened"
+msgstr "Nueva ventana abierta"
+
+#: src/nexoterminal/statusbar.py:62
+msgid "Running"
+msgstr "En ejecución"
+
+#: src/nexoterminal/statusbar.py:64
+msgid "The current tab is running a command"
+msgstr "La pestaña actual está ejecutando una orden"
+
+#: src/nexoterminal/statusbar.py:115
+#, python-brace-format
+msgid "{n} tab"
+msgid_plural "{n} tabs"
+msgstr[0] "{n} pestaña"
+msgstr[1] "{n} pestañas"
+
+#: src/nexoterminal/storage.py:105
+msgid "the file is too large"
+msgstr "el archivo es demasiado grande"
+
+#: src/nexoterminal/storage.py:115
+msgid "a JSON object was expected"
+msgstr "se esperaba un objeto JSON"
+
+#: src/nexoterminal/suggestions_ui.py:38
+msgid "alias"
+msgstr "alias"
+
+#: src/nexoterminal/suggestions_ui.py:38
+msgid "command"
+msgstr "orden"
+
+#: src/nexoterminal/suggestions_ui.py:38
+msgid "history"
+msgstr "historial"
+
+#: src/nexoterminal/suggestions_ui.py:39
+msgid "file"
+msgstr "archivo"
+
+#: src/nexoterminal/suggestions_ui.py:39
+msgid "folder"
+msgstr "carpeta"
+
+#: src/nexoterminal/suggestions_ui.py:39
+msgid "function"
+msgstr "función"
+
+#: src/nexoterminal/suggestions_ui.py:308
+msgid "↓ choose · Enter/→ insert · Esc close"
+msgstr "↓ elegir · Intro/→ insertar · Esc cerrar"
+
+#: src/nexoterminal/suggestions_ui.py:309
+msgid "Enter/→ insert without running · Esc close"
+msgstr "Intro/→ insertar sin ejecutar · Esc cerrar"
+
+#: src/nexoterminal/tabs.py:131
+msgid "New tab or window"
+msgstr "Nueva pestaña o ventana"
+
+#: src/nexoterminal/theme.py:24
+msgid "Invalid color: {color!r}"
+msgstr "Color no válido: {color!r}"
+
+#: src/nexoterminal/theme.py:40
+msgid "The terminal palette must have 16 colors"
+msgstr "La paleta del terminal debe tener 16 colores"
+
+#: src/nexoterminal/window.py:268
+#, python-brace-format
+msgid "{path}: {status}. The home folder was opened."
+msgstr "{path}: {status}. Se abrió la carpeta personal."
+
+#: src/nexoterminal/window.py:344
+msgid "Rename Tab"
+msgstr "Renombrar pestaña"
+
+#: src/nexoterminal/window.py:345
+msgid "Tab name (empty: automatic, from the folder):"
+msgstr "Nombre de la pestaña (vacío: automático, según el directorio):"
+
+#: src/nexoterminal/window.py:359
+msgid "a process"
+msgstr "un proceso"
+
+#: src/nexoterminal/window.py:360
+msgid "Close the tab?"
+msgstr "¿Cerrar la pestaña?"
+
+#: src/nexoterminal/window.py:361
+#, python-brace-format
+msgid "“{name}” is running in this tab and will be terminated."
+msgstr "«{name}» se está ejecutando en esta pestaña y se terminará."
+
+#: src/nexoterminal/window.py:363
+msgid "Close Tab"
+msgstr "Cerrar pestaña"
+
+#: src/nexoterminal/window.py:427
+msgid "Close the window?"
+msgstr "¿Cerrar la ventana?"
+
+#: src/nexoterminal/window.py:430
+msgid "Close Window"
+msgstr "Cerrar ventana"
+
+#: src/nexoterminal/window.py:492
+msgid "No text selected."
+msgstr "No hay texto seleccionado."
+
+#: src/nexoterminal/window.py:526
+#, python-brace-format
+msgid "“{name}” is running"
+msgstr "«{name}» está en ejecución"
+
+#: src/nexoterminal/window.py:527
+msgid "An unnamed program is running"
+msgstr "«Un programa» está en ejecución"
+
+#: src/nexoterminal/window.py:529
+msgid "The shell is not waiting for a command"
+msgstr "El shell no está esperando una orden"
+
+#: src/nexoterminal/window.py:531
+#, python-brace-format
+msgid ""
+"{reason}: the screen was not cleared to avoid interfering. Ctrl+Shift+K "
+"clears only the scrollback."
+msgstr ""
+"{reason}: la pantalla no se limpió para no interferir. Ctrl+Mayús+K elimina "
+"solo el historial de desplazamiento."
+
+#: src/nexoterminal/window.py:543
+msgid "the active program"
+msgstr "el programa activo"
+
+#: src/nexoterminal/window.py:545
+#, python-brace-format
+msgid "Scrollback cleared. The screen of “{name}” was not changed."
+msgstr ""
+"Historial de desplazamiento eliminado. La pantalla de «{name}» no se "
+"modificó."
+
+#: src/nexoterminal/window.py:565 src/nexoterminal/window.py:580
+msgid "Nothing was sent."
+msgstr "No se envió nada."
+
+#: src/nexoterminal/window.py:568
+msgid "a program"
+msgstr "un programa"
+
+#: src/nexoterminal/window.py:570
+#, python-brace-format
+msgid ""
+"The text would be sent to “{name}”, not to the shell:\n"
+"\n"
+"{text}"
+msgstr ""
+"El texto se enviaría a «{name}», no al shell:\n"
+"\n"
+"{text}"
+
+#: src/nexoterminal/window.py:573
+#, python-brace-format
+msgid ""
+"The text would be sent to the shell while it runs a command (not to the "
+"command line):\n"
+"\n"
+"{text}"
+msgstr ""
+"El texto se enviaría al shell mientras ejecuta una orden (no a la línea de "
+"órdenes):\n"
+"\n"
+"{text}"
+
+#: src/nexoterminal/window.py:576
+msgid "A program is running"
+msgstr "Hay un programa en ejecución"
+
+#: src/nexoterminal/window.py:576
+msgid "Send Anyway"
+msgstr "Enviar igualmente"
+
+#: src/nexoterminal/window.py:604
+msgid "Run in a New Tab"
+msgstr "Ejecutar en una pestaña nueva"
+
+#: src/nexoterminal/window.py:606
+msgid "The current tab is not ready"
+msgstr "La pestaña actual no está lista"
+
+#: src/nexoterminal/window.py:607
+#, python-brace-format
+msgid ""
+"{reason} Nothing was sent:\n"
+"\n"
+"{text}\n"
+"\n"
+"{question}"
+msgstr ""
+"{reason} No se envió nada:\n"
+"\n"
+"{text}\n"
+"\n"
+"{question}"
+
+#: src/nexoterminal/window.py:609
+#, python-brace-format
+msgid "{action}?"
+msgstr "¿{action}?"
+
+#: src/nexoterminal/window.py:612
+msgid "nothing was sent"
+msgstr "no se envió nada"
+
+#: src/nexoterminal/window.py:622
+msgid "The shell in the new tab was not ready in time: nothing was sent."
+msgstr ""
+"El shell de la pestaña nueva no quedó listo a tiempo: no se envió nada."
+
+#: src/nexoterminal/window.py:630
+msgid "Open the Folder in a New Tab"
+msgstr "Abrir la carpeta en una pestaña nueva"
+
+#: src/nexoterminal/window.py:641
+#, python-brace-format
+msgid "“{name}” cannot be used"
+msgstr "No se puede usar «{name}»"
+
+#: src/nexoterminal/window.py:642
+#, python-brace-format
+msgid "The folder {path} {status}. Nothing was run."
+msgstr "El directorio {path} {status}. No se ejecutó nada."
+
+#: src/nexoterminal/window.py:655
+msgid "It will run in the current tab."
+msgstr "Se ejecutará en la pestaña actual."
+
+#: src/nexoterminal/window.py:661
+msgid "It will run in a new tab."
+msgstr "Se ejecutará en una pestaña nueva."
+
+#: src/nexoterminal/window.py:678
+#, python-brace-format
+msgid "nexoterminal-output-{date}.txt"
+msgstr "nexoterminal-salida-{date}.txt"
+
+#: src/nexoterminal/window.py:680
+msgid "Save Terminal Output"
+msgstr "Guardar la salida de la terminal"
+
+#: src/nexoterminal/window.py:688
+msgid "Could not save the output"
+msgstr "No se pudo guardar la salida"
+
+#: src/nexoterminal/window.py:715
+msgid "Could not open the folder"
+msgstr "No se pudo abrir la carpeta"
+
+#: src/nexoterminal/window.py:910
+msgid "Find…"
+msgstr "Buscar…"
+
+#: src/nexoterminal/window.py:913
+msgid "Command History…"
+msgstr "Historial de comandos…"
+
+#: src/nexoterminal/window.py:918
+msgid "Rename tab…"
+msgstr "Renombrar pestaña…"
+
+#: src/nexoterminal/window.py:922
+msgid "Open the folder in Nemo"
+msgstr "Abrir la carpeta en Nemo"
+
+#: src/nexoterminal/window.py:923
+msgid "Save output as…"
+msgstr "Guardar la salida como…"
+
+#: src/nexoterminal/window.py:926
+msgid "Preferences…"
+msgstr "Preferencias…"

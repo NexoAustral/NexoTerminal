@@ -1,0 +1,48 @@
+.\" SPDX-License-Identifier: GPL-3.0-only
+.TH NEXOTERMINAL 1 "2026-12-10" "1.0.0" "NexoAustral"
+.SH NAME
+nexoterminal \- minimal terminal emulator for Bash (GTK 3 + VTE)
+.SH SYNOPSIS
+.B nexoterminal
+[\fB\-d\fR \fIDIR\fR] [\fB\-\-separate\fR] [\fB\-\-version\fR]
+.SH DESCRIPTION
+NexoTerminal is a terminal emulator by NexoAustral built on VTE. Each tab runs
+the user's shell in a real PTY. Quick launchers insert commands without
+pressing Enter; inline suggestions never execute anything.
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-working\-directory =\fIDIR\fR
+Open the first tab in \fIDIR\fR.
+.TP
+.B \-\-separate
+Run an independent process instead of reusing an open instance.
+.TP
+.B \-\-version
+Print the version and exit.
+.SH FILES
+.TP
+.I ~/.config/nexoterminal/
+Preferences, quick launchers and favorites (JSON, mode 0600).
+.TP
+.I ~/.local/state/nexoterminal/
+Window geometry.
+.SH NOTES
+NexoTerminal refuses to run as root; use \fBsudo\fR inside a normal session.
+It does not modify \fI~/.bashrc\fR, sends no telemetry and opens no network
+connections.
+.SH COPYRIGHT
+Copyright \(co 2026 NexoAustral. NexoTerminal is free software under the GNU
+General Public License, version 3 only (GPL\-3.0\-only).
+.PP
+The bundled font PxPlus IBM EGA 8x14 is an independent work by VileR
+(The Ultimate Oldschool PC Font Pack, <https://int10h.org/oldschool\-pc\-fonts/>),
+distributed unmodified under CC BY\-SA 4.0. Its glyphs reproduce the IBM EGA
+character set (1984). NexoTerminal is not affiliated with, sponsored or endorsed
+by IBM or by VileR. Full license texts and notices:
+.IR /usr/share/doc/nexoterminal/ ;
+also in the \fBAbout NexoTerminal\fR window (Settings menu).
+.SH SEE ALSO
+.BR bash (1),
+.BR gnome\-terminal (1)
+.SH AUTHOR
+NexoAustral <https://nexoaustral.tech>

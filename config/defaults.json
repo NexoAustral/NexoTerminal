@@ -1,0 +1,122 @@
+{
+  "version": 5,
+  "interface": {
+    "language": "en"
+  },
+  "appearance": {
+    "theme": "dark",
+    "font": null,
+    "font_size": null,
+    "font_profile": "standard",
+    "color_scheme": "nexo-dark",
+    "custom_scheme": null,
+    "cursor_shape": "block",
+    "cursor_blink": "system",
+    "opacity": 100,
+    "bold_is_bright": false
+  },
+  "terminal": {
+    "scrollback_lines": 10000,
+    "scrollback_unlimited": false,
+    "audible_bell": false,
+    "confirm_close": true
+  },
+  "startup": {
+    "directory_mode": "launch",
+    "directory": ""
+  },
+  "tabs": {
+    "new_tab_directory": "current",
+    "new_tab_position": "next",
+    "always_show": false
+  },
+  "clipboard": {
+    "copy_on_select": false,
+    "middle_click_paste": true
+  },
+  "shortcuts": {},
+  "sidebar": {
+    "visible": true,
+    "position": "left",
+    "icon_size": 20,
+    "tools": [
+      {
+        "id": "new-tab",
+        "visible": true
+      },
+      {
+        "id": "clear",
+        "visible": true
+      },
+      {
+        "id": "copy",
+        "visible": true
+      },
+      {
+        "id": "paste",
+        "visible": true
+      },
+      {
+        "id": "find",
+        "visible": true
+      },
+      {
+        "id": "history",
+        "visible": true
+      },
+      {
+        "id": "projects",
+        "visible": true
+      },
+      {
+        "id": "launchers",
+        "visible": true
+      }
+    ]
+  },
+  "window": {
+    "remember_geometry": true
+  },
+  "history": {
+    "hide_sensitive": true
+  },
+  "completion": {
+    "enabled": true,
+    "inline": true,
+    "menu": true,
+    "history": true,
+    "commands": true,
+    "files": true,
+    "max_items": 8
+  },
+  "prompt": {
+    "profile": "original",
+    "show_user": true,
+    "show_host": true,
+    "user_text": "",
+    "host_text": "",
+    "path_style": "short",
+    "symbol": "$",
+    "two_lines": false,
+    "color_user": "#8fc56a",
+    "color_host": "#8fc56a",
+    "color_path": "#6ea6f0",
+    "color_symbol": "#d7dae0"
+  },
+  "statusbar": {
+    "visible": true,
+    "duration": 3
+  },
+  "favorites": [
+    {
+      "name": "Projects",
+      "path": "/proyectos",
+      "icon": "folder"
+    },
+    {
+      "name": "Home folder",
+      "path": "~",
+      "icon": "home"
+    }
+  ]
+}

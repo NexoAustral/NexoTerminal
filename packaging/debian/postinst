@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Compila el bytecode de Python (se elimina en prerm). No toca datos de usuarios.
+set -e
+if [ "$1" = "configure" ] && command -v py3compile >/dev/null 2>&1; then
+    py3compile -p nexoterminal /usr/share/nexoterminal/src || true
+fi
+exit 0

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Propuesta de mejora / Feature request
+description: Sugiere una función o un cambio / Suggest a feature or change
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué problema resuelve? / What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta / Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Principios del proyecto / Project principles
+      options:
+        - label: No requiere telemetría, red ni servicios en segundo plano
+          required: true
+        - label: No envía texto a programas en primer plano sin acción del usuario
+          required: true

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Informe de error / Bug report
+description: Algo no funciona como se espera / Something does not work as expected
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No incluyas contraseñas, tokens, historiales ni rutas privadas.
+        Do not include passwords, tokens, shell history or private paths.
+        Vulnerabilidades: usa SECURITY.md / Vulnerabilities: see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Versión (nexoterminal --version)
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Sistema (distribución, escritorio, X11/Wayland)
+      placeholder: Linux Mint 22.3 Cinnamon, X11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas y qué ocurrió / Expected vs. actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Mensajes en la terminal al lanzar «nexoterminal» (opcional)
+      render: text

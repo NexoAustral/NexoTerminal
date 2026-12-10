@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[Nemo Action]
+# Clic derecho sobre una carpeta: abre NexoTerminal en ella.
+# Nemo escapa la ruta (%F) por sí mismo: espacios, comillas y Unicode son seguros.
+Active=true
+# Nemo lee Name y Comment según el idioma del escritorio (inglés original, [es] español).
+Name=Open in NexoTerminal
+Name[es]=Abrir en NexoTerminal
+Comment=Open a NexoTerminal terminal in “%f”
+Comment[es]=Abre una terminal de NexoTerminal en «%f»
+Exec=nexoterminal -d %F
+Icon-Name=tech.nexoaustral.NexoTerminal
+Selection=s
+Extensions=dir;
+UriScheme=file
+Dependencies=nexoterminal;

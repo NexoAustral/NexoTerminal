@@ -1,0 +1,111 @@
+nexoterminal (1.0.0) noble; urgency=medium
+
+  * First official release.
+  * New "About NexoTerminal" window (Settings menu, native GTK dialog):
+    version, description, copyright, GPL-3.0-only license, website and
+    source code links, third-party credits (PxPlus IBM EGA 8x14 font by
+    VileR, CC BY-SA 4.0, with its historical IBM EGA origin), full license
+    texts and a notice of independence from IBM and VileR.
+  * The colour scheme preview shows its sample prompt in the interface
+    language (it was always in Spanish).
+  * Package: adds the full GPL-3.0 text, NOTICE.md and
+    THIRD_PARTY_LICENSES.md to the documentation.
+  * No other changes.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Thu, 10 Dec 2026 12:00:00 -0300
+
+nexoterminal (0.3.0~beta.7) noble; urgency=medium
+
+  * Preferences > Interface > Language: when the selected language differs
+    from the active one, a yellow warning ("Restart required to apply the
+    selected language.") and a green "Restart now" button appear right below
+    the selector; selecting the active language again hides them.
+  * "Restart now" restarts NexoTerminal in an orderly way: it asks for
+    confirmation if processes are running (as when closing a window), closes
+    every window with SIGHUP and waits for each process, then starts again.
+  * No other changes.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Wed, 09 Dec 2026 21:00:00 -0300
+
+nexoterminal (0.3.0~beta.6) noble; urgency=medium
+
+  * Internationalization: English is now the original and default interface
+    language; Spanish is the second official language. GNU gettext catalogs
+    (po/nexoterminal.pot, po/es.po) compiled at build time into
+    /usr/share/nexoterminal/locale.
+  * Preferences > Interface > Language: English (Default), Español or System
+    language (English when there is no translation). Applied the next time
+    NexoTerminal starts; nothing is closed until the user decides.
+  * Upgrades from earlier versions keep the Spanish interface (preferences
+    format 5); new installs start in English regardless of the system locale.
+  * Programs running in the terminal keep the original locale environment.
+  * No functional or visual changes otherwise.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Wed, 09 Dec 2026 20:00:00 -0300
+
+nexoterminal (0.3.0~beta.5) noble; urgency=medium
+
+  * Prompt changes made in Preferences now reach tabs that are already open,
+    at their next prompt, through a private per-session FIFO read by Bash
+    builtins only (no keys sent, nothing evaluated, never blocks).
+  * ANSI palette: the 16 colour swatches now follow the selected palette;
+    editing one swatch starts the custom palette from the colours shown.
+  * Preferences drop-down lists: a click opens the list and releasing the
+    button no longer closes it (GTK 3 activated the item under the pointer
+    after 1 px of pointer motion, common with 1000 Hz mice).
+  * The visible prompt is redrawn at once while Bash waits at its primary
+    prompt, keeping the line being typed (nothing is executed).
+  * Colour schemes replace the ANSI palette selector: Nexo Dark, Nexo Light,
+    Dracula, Solarized Dark/Light, Nord, Retro Green, CMD Clásico and Custom.
+    Preferences format 4 with automatic migration (backup kept as .v3.bak).
+  * Direct paste: the multi-line paste confirmation and its preference are
+    removed. Bash receives bracketed paste; nothing runs until Enter.
+  * Clipboard verified: GTK/X11 CLIPBOARD persists after closing the source
+    tab or window and is handed to the system clipboard manager on exit.
+  * No visual changes.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Wed, 09 Dec 2026 05:00:00 -0300
+
+nexoterminal (0.3.0~beta.4) noble; urgency=medium
+
+  * Tab bar rebuilt to match the approved reference design: "+" and the
+    New tab / New window menu button sit right after the last tab, tabs
+    have fixed proportions and the bar has its own background.
+  * The New tab / New window menu shows the current keyboard shortcuts.
+  * No other changes.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Wed, 09 Dec 2026 03:30:00 -0300
+
+nexoterminal (0.3.0~beta.3) noble; urgency=medium
+
+  * Classic DOS font profile now uses the bundled PxPlus IBM EGA 8x14 font
+    (The Ultimate Oldschool PC Font Pack v2.2 by VileR, CC BY-SA 4.0,
+    distributed unmodified with its original LICENSE.TXT). It is registered
+    only for NexoTerminal's own process, not installed system-wide.
+  * Pixel font sizes snap to whole multiples of 14 px for crisp rendering.
+  * Approved interface design kept: tab bar only with two or more tabs, "+"
+    in the sidebar with one tab, New tab / New window menu with shortcuts.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Tue, 08 Dec 2026 21:00:00 -0300
+
+nexoterminal (0.3.0~beta.2) noble; urgency=medium
+
+  * Etapa 3.1: user experience fixes.
+  * Clear screen now clears the scrollback too (like clear), only at the
+    shell prompt; nothing is sent to running programs or password prompts.
+  * Preferences and History show their title bar and close button again;
+    Preferences gets a Close button.
+  * Tabs: Ctrl+T (passed through to running programs), "+" always visible
+    and a menu with New tab / New window.
+  * Classic DOS font profile: crisp pixel rendering; the "CMD retro" prompt
+    with fake Windows paths was removed (settings migrated).
+  * Declare the existing python3-gi-cairo requirement.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Tue, 08 Dec 2026 20:00:00 -0300
+
+nexoterminal (0.3.0~beta.1) noble; urgency=medium
+
+  * Etapa 3: validation, technical audit, GPL-3.0-only license,
+    Debian package and Cinnamon/Nemo integration.
+
+ -- NexoAustral <contacto@nexoaustral.tech>  Tue, 08 Dec 2026 12:00:00 -0300

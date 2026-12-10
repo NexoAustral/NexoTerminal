@@ -1,0 +1,67 @@
+# NexoTerminal — exclusiones del futuro repositorio público
+
+# Respaldos locales de etapas (pueden contener rutas y datos personales)
+backups/
+
+# Paquetes generados (se publican como «releases», no en el repositorio)
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Temporales y capturas de pruebas sin revisar
+*.tmp
+*.swp
+*~
+.cache/
+nexoterminal-captura-*/
+docs/capturas/**/borrador-*
+
+# Configuración personal, historiales y secretos (nunca deben subirse)
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+.bash_history
+*_history
+preferences*.json
+launchers.json
+favorites.json
+window*.json
+*.corrupto-*
+
+# Herramientas locales
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Traducciones compiladas (se generan desde po/)
+locale/
+
+# Tipografías: solo se publica la fuente que usa NexoTerminal, con su licencia y
+# procedencia. El paquete completo descargado (The Ultimate Oldschool PC Font Pack)
+# queda fuera.
+/assets/fonts/*
+!/assets/fonts/pxplus-ibm-ega-8x14/
+
+# Registros de desarrollo no destinados al público (salidas de pruebas con rutas y
+# nombres del equipo de desarrollo, capturas de revisión con datos personales,
+# informes internos por etapas y reglas internas del asistente de desarrollo).
+# Las capturas públicas están en docs/screenshots/.
+/docs/pruebas/
+/docs/capturas/
+/docs/etapa*.md
+/docs/auditoria-*.md
+/CLAUDE.md
+/.claude/
+
+# Registros locales de ejecución
+*.log
+nohup.out

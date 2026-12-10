@@ -1,0 +1,20 @@
+Package: nexoterminal
+Version: @VERSION@
+Architecture: all
+Maintainer: NexoAustral <contacto@nexoaustral.tech>
+Installed-Size: @SIZE@
+Depends: python3 (>= 3.10), python3-gi (>= 3.42), python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-vte-2.91, gir1.2-pango-1.0, bash (>= 5.1)
+Suggests: nemo, fonts-terminus
+Section: x11
+Priority: optional
+Homepage: https://nexoaustral.tech
+Description: minimal terminal emulator for Bash (GTK 3 + VTE)
+ NexoTerminal is a lightweight terminal emulator by NexoAustral built on
+ VTE, the same engine as GNOME Terminal. It adds a minimal tool sidebar,
+ quick launchers that insert commands without executing them, a command
+ history browser, inline suggestions that never run anything, a
+ configurable prompt and a status bar.
+ .
+ It does not modify ~/.bashrc, sends no telemetry and opens no network
+ connections. GNOME Terminal is not replaced and remains the default
+ terminal.

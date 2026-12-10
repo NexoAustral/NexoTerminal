@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[Nemo Action]
+# Clic derecho sobre el fondo de una carpeta: abre NexoTerminal en la carpeta actual.
+Active=true
+# Nemo lee Name y Comment según el idioma del escritorio (inglés original, [es] español).
+Name=Open in NexoTerminal
+Name[es]=Abrir en NexoTerminal
+Comment=Open a NexoTerminal terminal in the current folder
+Comment[es]=Abre una terminal de NexoTerminal en la carpeta actual
+Exec=nexoterminal -d %P
+Icon-Name=tech.nexoaustral.NexoTerminal
+Selection=none
+Extensions=any;
+UriScheme=file
+Dependencies=nexoterminal;

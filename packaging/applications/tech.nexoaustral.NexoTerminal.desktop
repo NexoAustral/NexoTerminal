@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=NexoTerminal
+GenericName=Terminal
+GenericName[es]=Terminal
+Comment=Minimal terminal emulator for Bash by NexoAustral
+Comment[es]=Terminal minimalista de NexoAustral para Bash
+Keywords=terminal;shell;bash;console;prompt;command line;nexoaustral;
+Keywords[es]=terminal;shell;bash;consola;prompt;línea de órdenes;nexoaustral;
+Exec=nexoterminal
+Icon=tech.nexoaustral.NexoTerminal
+Terminal=false
+StartupNotify=true
+StartupWMClass=tech.nexoaustral.NexoTerminal
+Categories=System;TerminalEmulator;GTK;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[es]=Nueva ventana
+Exec=nexoterminal --separate

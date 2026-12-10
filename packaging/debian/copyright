@@ -1,0 +1,48 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: NexoTerminal
+Upstream-Contact: NexoAustral <https://nexoaustral.tech>
+Source: https://github.com/NexoAustral
+
+Files: *
+Copyright: 2026 NexoAustral
+License: GPL-3.0-only
+
+Files: usr/share/nexoterminal/assets/icons/* usr/share/icons/hicolor/scalable/apps/*
+Copyright: 2026 NexoAustral
+License: GPL-3.0-only
+Comment: Original icons drawn for NexoTerminal.
+
+Files: usr/share/nexoterminal/assets/fonts/pxplus-ibm-ega-8x14/*
+Copyright: 2016-2020 VileR <https://int10h.org/oldschool-pc-fonts/>
+License: CC-BY-SA-4.0
+Comment: PxPlus IBM EGA 8x14, adaptation by VileR from The Ultimate Oldschool PC
+ Font Pack v2.2 (https://int10h.org/oldschool-pc-fonts/), distributed unmodified with
+ its original LICENSE.TXT and README.TXT. This font is NOT covered by NexoTerminal's
+ GPL-3.0-only license; it is an independent work aggregated in this package.
+ .
+ Historical origin: the glyphs reproduce the IBM EGA character set (1984). The
+ CC BY-SA 4.0 license is granted by VileR for the adaptation; the legal status of
+ the original IBM designs has not been established and may differ between
+ countries. NexoTerminal is not affiliated with, sponsored or endorsed by IBM or
+ by VileR. See /usr/share/doc/nexoterminal/NOTICE.md and THIRD_PARTY_LICENSES.md.
+
+License: GPL-3.0-only
+ The full text is also installed as /usr/share/doc/nexoterminal/LICENSE.
+ .
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 3.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public
+ License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: CC-BY-SA-4.0
+ Creative Commons Attribution-ShareAlike 4.0 International Public License.
+ The full text is installed in
+ /usr/share/nexoterminal/assets/fonts/pxplus-ibm-ega-8x14/LICENSE.TXT
+ and is available at https://creativecommons.org/licenses/by-sa/4.0/legalcode

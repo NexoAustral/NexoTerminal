@@ -1,0 +1,34 @@
+{
+  "name": "light",
+  "label": "Claro NexoAustral",
+  "ui": {
+    "window_bg": "#f6f6f7",
+    "headerbar_fg": "#25272b",
+    "sidebar_bg": "#e9eaed",
+    "icon": "#3b3f46",
+    "icon_dim": "#6b7079",
+    "hover_bg": "rgba(0,0,0,0.06)",
+    "active_bg": "rgba(0,0,0,0.11)",
+    "separator": "rgba(0,0,0,0.10)",
+    "tab_fg": "#5d626b",
+    "tab_active_fg": "#1f2125",
+    "tab_active_bg": "#e4e5e8",
+    "overlay_bg": "#ffffff",
+    "overlay_fg": "#25272b",
+    "error": "#c0392b",
+    "accent": "#2f6fd0"
+  },
+  "terminal": {
+    "foreground": "#2b2d31",
+    "background": "#f6f6f7",
+    "cursor": "#2b2d31",
+    "cursor_foreground": "#f6f6f7",
+    "selection_background": "#c5d8f5",
+    "palette": [
+      "#2b2d31", "#c0392b", "#3d8b1f", "#9a6b00",
+      "#2f6fd0", "#8e44ad", "#16848f", "#b9bcc2",
+      "#5c6370", "#e0473a", "#4fa82a", "#b88400",
+      "#4a86e8", "#a75cc5", "#1fa2ad", "#f2f4f7"
+    ]
+  }
+}

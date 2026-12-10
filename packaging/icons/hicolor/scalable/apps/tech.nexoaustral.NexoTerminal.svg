@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <!-- Icono de aplicación de NexoTerminal (NexoAustral). Rejilla 24 px, trazo 1,8. -->
+  <rect x="2" y="3" width="20" height="18" rx="4" fill="#23252b" stroke="#3a3d45" stroke-width="1"/>
+  <path d="M6.5 9l3.2 3-3.2 3" stroke="#6ea6f0" stroke-width="1.8"/>
+  <path d="M12 15.5h5.5" stroke="#d7dae0" stroke-width="1.8"/>
+</svg>

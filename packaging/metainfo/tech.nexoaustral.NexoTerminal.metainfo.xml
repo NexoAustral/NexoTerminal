@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<component type="desktop-application">
+  <id>tech.nexoaustral.NexoTerminal</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>NexoTerminal</name>
+  <summary>Minimal terminal emulator for Bash</summary>
+  <summary xml:lang="es">Terminal minimalista para Bash</summary>
+  <developer id="tech.nexoaustral">
+    <name>NexoAustral</name>
+  </developer>
+  <description>
+    <p>NexoTerminal is a lightweight GTK 3 terminal built on VTE, the same engine as
+      GNOME Terminal, with a minimal tool sidebar, safe quick launchers, inline
+      suggestions that never execute anything, and a configurable prompt.</p>
+    <p xml:lang="es">NexoTerminal es una terminal ligera para GTK 3 basada en VTE, el mismo
+      motor que GNOME Terminal, con una barra lateral minimalista, accesos rápidos
+      seguros, sugerencias que nunca ejecutan nada y un prompt configurable.</p>
+  </description>
+  <launchable type="desktop-id">tech.nexoaustral.NexoTerminal.desktop</launchable>
+  <url type="homepage">https://nexoaustral.tech</url>
+  <url type="vcs-browser">https://github.com/NexoAustral</url>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <provides>
+    <binary>nexoterminal</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-10" type="stable">
+      <description>
+        <p>First official release. Adds an About NexoTerminal window with version, license, links and third-party credits, including the PxPlus IBM EGA 8x14 font by VileR (CC BY-SA 4.0).</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.7" date="2026-12-09" type="development">
+      <description>
+        <p>Changing the interface language shows a restart warning with a Restart now button that restarts NexoTerminal safely.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.6" date="2026-12-09" type="development">
+      <description>
+        <p>English is now the default interface language and Spanish the second official language; the language can be chosen in Preferences and applies on the next start.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.5" date="2026-12-09" type="development">
+      <description>
+        <p>Prompt changes now reach open tabs at their next prompt; the ANSI palette swatches follow the selected palette; Preferences drop-down lists stay open after a click.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.4" date="2026-12-09" type="development">
+      <description>
+        <p>Tab bar matching the approved design: the new tab button and the new tab/window menu sit right after the last tab; the menu shows the keyboard shortcuts.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.3" date="2026-12-08" type="development">
+      <description>
+        <p>Classic DOS font profile with the bundled PxPlus IBM EGA 8x14 font (CC BY-SA 4.0, by VileR), rendered crisp at whole-pixel sizes.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.2" date="2026-12-08" type="development">
+      <description>
+        <p>User experience fixes: Clear screen also clears the scrollback, visible close buttons, Ctrl+T and a new tab/window menu, crisp classic DOS-style font profile.</p>
+      </description>
+    </release>
+    <release version="0.3.0~beta.1" date="2026-12-08" type="development">
+      <description>
+        <p>First beta: validation, Debian package and Cinnamon/Nemo integration.</p>
+      </description>
+    </release>
+  </releases>
+</component>

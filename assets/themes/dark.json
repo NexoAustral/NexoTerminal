@@ -1,0 +1,34 @@
+{
+  "name": "dark",
+  "label": "Oscuro NexoAustral",
+  "ui": {
+    "window_bg": "#222327",
+    "headerbar_fg": "#e4e6ea",
+    "sidebar_bg": "#1a1b1e",
+    "icon": "#c4c8cf",
+    "icon_dim": "#8b9099",
+    "hover_bg": "rgba(255,255,255,0.07)",
+    "active_bg": "rgba(255,255,255,0.13)",
+    "separator": "rgba(255,255,255,0.09)",
+    "tab_fg": "#9aa0a8",
+    "tab_active_fg": "#e4e6ea",
+    "tab_active_bg": "#2c2d32",
+    "overlay_bg": "#2a2b30",
+    "overlay_fg": "#e4e6ea",
+    "error": "#e06c75",
+    "accent": "#6ea6f0"
+  },
+  "terminal": {
+    "foreground": "#d7dae0",
+    "background": "#222327",
+    "cursor": "#e8e8e8",
+    "cursor_foreground": "#222327",
+    "selection_background": "#3a4a63",
+    "palette": [
+      "#2b2d31", "#e06c75", "#8fc56a", "#e5c07b",
+      "#6ea6f0", "#c58ae0", "#56b6c2", "#c8ccd4",
+      "#5c6370", "#ff7b85", "#a6d98a", "#f0d08e",
+      "#8cbcff", "#d7a4f0", "#7fd0da", "#f2f4f7"
+    ]
+  }
+}
