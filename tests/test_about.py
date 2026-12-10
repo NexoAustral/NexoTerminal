@@ -199,14 +199,25 @@ class PublishableFilesTest(unittest.TestCase):
             self.skipTest("git no está instalado")
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "repo"
+            # Sin .git: en un clon (o tras el primer commit) los archivos ya están
+            # versionados y «--others» no listaría nada. Un repositorio nuevo aplica solo
+            # .gitignore, igual antes del primer commit que en un clon.
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
-                "backups", "dist", "__pycache__", "locale", "IBM EGA 8x14 - linux"))
+                ".git", "backups", "dist", "__pycache__", "locale", "IBM EGA 8x14 - linux"))
             subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
             listing = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "--others",
                                       "--exclude-standard"], cwd=copy, check=True,
                                      capture_output=True, text=True).stdout.split("\n")
             files = [f for f in listing if f]
             self.assertGreater(len(files), 100)
+            # En un clon: nada versionado puede estar excluido por .gitignore (p. ej. un
+            # registro interno subido por error); todo lo versionado se revisa abajo.
+            if (ROOT / ".git").exists():
+                tracked = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files"],
+                                         cwd=ROOT, check=True, capture_output=True,
+                                         text=True).stdout.split("\n")
+                tracked = {f for f in tracked if f}
+                self.assertEqual(tracked - set(files), set(), "versionado pero excluido")
             user = getpass.getuser()
             host = os.uname().nodename.split(".")[0]
             home = str(Path.home())

@@ -184,20 +184,35 @@ class Etapa3ValidationTest(unittest.TestCase):
         view = self.view()
         self.ready()
         # -k: pide la contraseña sin usar ni borrar la autorización en caché.
-        self.typed("sudo -k -p 'CONTRASENA_SUDO: ' true; echo SUDO_FIN\n")
+        # El indicador se escribe partido ('CONTRASENA_''SUDO'): la línea tecleada
+        # que repite el terminal no lo contiene, solo la petición real de sudo.
+        self.typed("sudo -k -p 'CONTRASENA_''SUDO: ' true\n", view)
         if not wait_until(lambda: "CONTRASENA_SUDO" in screen(view), 6):
-            self.typed("\x03")
-            self.ready()
+            self.typed("\x03", view)
+            self.ready(view)
+            # En CI (sudo sin contraseña por defecto) el flujo de trabajo configura una
+            # petición real para «true»; allí no pedirla es un fallo, no una omisión.
+            if os.environ.get("NEXO_REQUIERE_PETICION_SUDO") == "1":
+                self.fail("sudo no pidió contraseña y la CI exige una petición real")
             self.skipTest("sudo no pidió contraseña (NOPASSWD o política del sistema)")
         self.assertTrue(wait_until(lambda: view.readiness() is State.PASSWORD),
                         f"estado {view.readiness()}")
         self.assertFalse(self.win.insert_into_current("texto que no debe llegar"))
-        self.assertFalse(self.win.run_in_current("echo no"))
+        # Rechazar «ejecutar en una pestaña nueva»: si se aceptara, la pestaña nueva
+        # pasaría a ser la actual y las teclas siguientes ya no irían a sudo.
+        dialogs.ask = lambda *_a, **_k: False
+        try:
+            self.assertFalse(self.win.run_in_current("echo no"))
+        finally:
+            dialogs.ask = lambda *_a, **_k: True
+        self.assertIs(self.view(), view)
         self.assertIs(view.clear_screen(), ClearResult.SKIPPED_BUSY)
+        self.assertIs(view.readiness(), State.PASSWORD)
         self.assert_no_suggestions_in_program(view)
-        self.typed("\x03")                          # cancelar sin contraseña
-        self.assertTrue(wait_until(lambda: "SUDO_FIN" in screen(view), 8))
-        self.ready()
+        self.typed("\x03", view)                    # cancelar sin contraseña
+        # Ctrl+C termina sudo (y Bash descarta el resto de la línea): vuelve el prompt.
+        self.ready(view, 10)
+        self.assertFalse(view.busy_known())
 
     def test_05_nano(self):
         if not shutil.which("nano"):
@@ -234,11 +249,17 @@ class Etapa3ValidationTest(unittest.TestCase):
         if not shutil.which("htop"):
             self.skipTest("htop no está instalado (no se instala nada en esta etapa)")
         view = self.view()
-        self.typed("htop\n")
+        self.ready(view)
+        self.typed("htop\n", view)
         self.assertTrue(wait_until(lambda: view.readiness() is State.PROGRAM))
+        # Las teclas solo se envían con la interfaz de htop ya dibujada: en una máquina
+        # lenta (CI), una tecla que llega mientras htop configura el terminal puede
+        # perderse y htop no se cerraría.
+        self.assertTrue(wait_until(lambda: "Tasks:" in screen(view) and "Quit" in screen(view),
+                                   15), screen(view)[-400:])
         self.assert_no_suggestions_in_program(view)
-        self.typed("q")
-        self.ready()
+        self.typed("q", view)
+        self.ready(view, 15)
 
     # -------------------------------------------------- procesos y pestañas
     def test_08_long_running_process(self):

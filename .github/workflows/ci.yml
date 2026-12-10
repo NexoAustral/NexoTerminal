@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Pruebas y paquete reproducible. Preparado para el futuro repositorio (no publicado).
+# Pruebas completas y paquete reproducible de NexoTerminal (Ubuntu 24.04, base de Linux Mint 22.3).
 name: CI
 
 on:
@@ -12,30 +12,83 @@ permissions:
 jobs:
   test-and-package:
     runs-on: ubuntu-24.04
+    env:
+      LANG: C.UTF-8
+      # Intérprete del sistema: python3-gi, python3-cairo y python3-xlib son paquetes de
+      # Ubuntu y no existen en otros intérpretes (p. ej. los de actions/setup-python).
+      PYTHON: /usr/bin/python3
     steps:
-      - uses: actions/checkout@v4
+      # v7: versión estable oficial, con Node.js 24 (v4 usaba Node.js 20, obsoleto).
+      - uses: actions/checkout@v7
+
       - name: Dependencias del sistema
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            python3-gi gir1.2-gtk-3.0 gir1.2-vte-2.91 gir1.2-pango-1.0 \
-            xvfb dbus-x11 desktop-file-utils appstream fonts-dejavu-core gettext
+          # Ejecución (las mismas que declara el paquete .deb) y librsvg2-common, que
+          # proporciona el cargador SVG de GdkPixbuf con el que se dibujan los iconos.
+          RUNTIME="python3 python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-3.0
+                   gir1.2-vte-2.91 gir1.2-pango-1.0 librsvg2-common bash"
+          # Construcción del paquete y validación de metadatos.
+          BUILD="gettext desktop-file-utils appstream"
+          # Solo pruebas: servidor X virtual, servidor X anidado privado (clics reales
+          # con XTest), gestor de ventanas, cliente X en Python, sesión D-Bus, fuentes y
+          # los programas interactivos que las pruebas abren dentro del terminal.
+          TESTS="xvfb xserver-xephyr metacity python3-xlib dbus-x11 fonts-dejavu-core
+                 fonts-liberation htop nano vim openssh-client sudo git"
+          sudo apt-get install -y --no-install-recommends $RUNTIME $BUILD $TESTS
+
+      - name: Comprobar el entorno de Python
+        run: |
+          "$PYTHON" --version
+          "$PYTHON" -c "import gi, cairo, Xlib; gi.require_version('Gtk', '3.0'); gi.require_version('Vte', '2.91'); from gi.repository import Gtk, Vte, GdkPixbuf; assert any(f.get_name() == 'svg' for f in GdkPixbuf.Pixbuf.get_formats()), 'sin cargador SVG'; print('GTK', Gtk.get_major_version(), Gtk.get_minor_version(), 'VTE', Vte.get_major_version(), Vte.get_minor_version())"
+
+      # La prueba de seguridad de sudo (integracion_etapa3.test_04) necesita una petición
+      # de contraseña real. En GitHub Actions sudo no pide contraseña (NOPASSWD): solo
+      # para /usr/bin/true se exige una, y la cuenta queda sin contraseña válida, así que
+      # la petición no puede aceptarse; la prueba la cancela con Ctrl+C. Ninguna
+      # contraseña real interviene. El resto de órdenes con sudo siguen igual.
+      - name: Petición de contraseña de sudo, real y controlada
+        run: |
+          rule=/etc/sudoers.d/zz-nexoterminal-pruebas
+          echo "$(id -un) ALL=(ALL) PASSWD: /usr/bin/true" | sudo tee "$rule" >/dev/null
+          sudo chmod 0440 "$rule"
+          sudo visudo -cf "$rule"
+          sudo passwd -l "$(id -un)"
+          if sudo -k -n /usr/bin/true 2>/dev/null; then
+            echo "sudo no exige contraseña para true" >&2; exit 1
+          fi
+          if echo | sudo -k -S -p '' /usr/bin/true 2>/dev/null; then
+            echo "sudo acepta una contraseña vacía" >&2; exit 1
+          fi
+          sudo -n /usr/bin/id -u
+
       - name: Traducciones (locale/ no se versiona)
         run: sh po/compile.sh
+
+      # Regresión completa: internacionalización, seguridad y privacidad, portapapeles,
+      # desplegables, «Acerca de», paquete… Las suites con clics reales o reinicio
+      # abren su propio Xephyr dentro de este Xvfb.
       - name: Pruebas (Xvfb)
+        env:
+          NEXO_REQUIERE_PETICION_SUDO: "1"
         run: |
           export XDG_RUNTIME_DIR=$(mktemp -d) && chmod 700 "$XDG_RUNTIME_DIR"
-          dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests -p "test_*.py" -v
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1920x1080x24" \
+            "$PYTHON" -m unittest discover -s tests -p "test_*.py" -v
+
       - name: Validar metadatos
         run: |
           desktop-file-validate packaging/applications/*.desktop
           appstreamcli validate --no-net packaging/metainfo/*.xml
+
       - name: "Paquete .deb (dos veces: debe ser idéntico)"
         run: |
           sh packaging/build-deb.sh dist
           sh packaging/build-deb.sh /tmp/rebuild
           cmp dist/*.deb /tmp/rebuild/*.deb
-      - uses: actions/upload-artifact@v4
+
+      # v7: versión estable oficial, con Node.js 24.
+      - uses: actions/upload-artifact@v7
         with:
           name: nexoterminal-deb
           path: dist/
