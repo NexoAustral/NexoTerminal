@@ -222,6 +222,7 @@ para sugerir solo cuando el shell está en su prompt.
 | D100 | (1.0.0) En Wayland no se lee ni se fija la posición de la ventana (la decide el compositor; GTK devuelve 0,0): se conserva la guardada | Evita perder la posición de X11 al usar una sesión Wayland |
 | D101 | (1.0.0) Pruebas Wayland en un compositor real y aislado: `muffin`/`mutter --wayland --nested --no-x11` en un Xephyr privado, D-Bus propio, `GSETTINGS_BACKEND=memory`, `GIO_USE_VFS=local`, `XDG_RUNTIME_DIR` temporal y clientes sin `DISPLAY` (XWayland no cuenta como validación). Teclado real con XTest en el Xephyr | Validación nativa sin tocar la sesión, Cinnamon ni el sistema |
 | D102 | (1.0.0) CI: dependencias de ejecución, compilación y prueba separadas; sudo con petición real solo para `/usr/bin/true`; espacios de nombres de usuario permitidos solo en la máquina temporal (Firefox aislado); fuentes CJK; mutter para Wayland | Reproducir en Ubuntu 24.04 las condiciones del equipo verificado sin omitir pruebas |
+| D103 | (1.0.0) `SuggestionController.current_line()` reconstruye la línea lógica cuando el ajuste visual la reparte en varias filas: rango de VTE desde el ancla del prompt hasta el cursor (sin «\n» = ajuste; con «\n» = orden multilínea, sin sugerencias). Exige el prompt antes del ancla, nada tras el cursor y caracteres estrechos | Con un prompt largo o una orden larga las sugerencias desaparecían |
 
 
 ## Desviaciones respecto al diseño aprobado

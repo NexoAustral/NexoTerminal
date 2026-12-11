@@ -174,17 +174,22 @@ class Etapa3ValidationTest(unittest.TestCase):
                         screen(self.view())[-400:])
         self.ready(timeout=timeout)
 
-    def assert_no_suggestions_in_program(self, view):
+    def assert_no_suggestions_in_program(self, view, type_probe=True):
+        """Sin sugerencias ni teclas interceptadas dentro de un programa. Con
+        ``type_probe`` se teclea además «git » (solo donde no altera el programa)."""
         sg = view.suggestions
-        self.typed("git ", view)
-        pump(0.5)
+        if type_probe:
+            self.typed("git ", view)
+            pump(0.5)
         self.assertFalse(sg.suggestions, "sugerencias dentro de un programa")
         for keyval in (Gdk.KEY_Right, Gdk.KEY_Down, Gdk.KEY_Tab, Gdk.KEY_Escape, Gdk.KEY_Return):
             self.assertFalse(sg._on_key(view.terminal, key(keyval)), "tecla interceptada")
 
     # ----------------------------------------------------------- Bash y Tab
     def test_01_native_tab_completion(self):
-        (self.work / "archivo_unico_tab.txt").write_text("x")
+        # Con salto final: el prompt siguiente empieza en la columna 0 (readline no sabe
+        # de texto previo en su fila y, con la línea ajustada, situaría mal el cursor).
+        (self.work / "archivo_unico_tab.txt").write_text("x\n")
         self.ready()
         self.typed("cat archivo_uni\t")
         self.assertTrue(wait_until(
@@ -197,6 +202,23 @@ class Etapa3ValidationTest(unittest.TestCase):
                                    .startswith("echo ")))
         self.typed("\x15")
         self.ready()
+        # Orden más ancha que el terminal (ajuste visual en varias filas, como con un
+        # prompt largo): el completado de Bash y la línea lógica siguen funcionando.
+        view = self.view()
+        prefix = "cat " + "./" * (view.terminal.get_column_count() // 2 + 5)
+        self.typed(prefix + "archivo_uni\t", view)
+        self.assertTrue(wait_until(lambda: (view.suggestions.current_line() or "") ==
+                                   prefix + "archivo_unico_tab.txt "),
+                        repr(view.suggestions.current_line()))
+        self.assertGreater(view.terminal.get_cursor_position()[1], view.prompt.anchor[1])
+        self.typed("\x15", view)
+        self.ready(view)
+        # Una orden realmente multilínea (prompt secundario) no es una línea lógica.
+        self.typed("echo uno \\\n dos", view)
+        self.assertTrue(wait_until(lambda: view.readiness() is State.EDITING))
+        self.assertIsNone(view.suggestions.current_line())
+        self.typed("\x03", view)
+        self.ready(view)
 
     def test_02_git(self):
         if not shutil.which("git"):
@@ -291,16 +313,17 @@ class Etapa3ValidationTest(unittest.TestCase):
         self.assertTrue(wait_until(lambda: "Tasks:" in screen(view) and "Quit" in screen(view),
                                    15), screen(view)[-400:])
         drawn = screen(view)
-        self.assert_no_suggestions_in_program(view)        # teclea «git » en htop
-        pump(0.5)
+        # Sin teclear «git »: en htop esas letras son órdenes (t = árbol, espacio =
+        # marcar) y cambiarían su estado. Las comprobaciones sintéticas se conservan.
+        self.assert_no_suggestions_in_program(view, type_probe=False)
         after_keys = screen(view)
         self.typed("q", view)
-        if wait_until(lambda: view.readiness() is State.READY, 15):
+        if wait_until(lambda: view.readiness() is State.READY, 10):
             return
         # Diagnóstico para la CI (la prueba sigue fallando): qué hay en primer plano,
         # en qué estado está htop, si recibió las teclas y si responde a F10.
         report = [htop_diagnostics(view),
-                  f"pantalla cambió con «git »: {after_keys != drawn}",
+                  f"pantalla cambió antes de «q»: {after_keys != drawn}",
                   f"pantalla tras «q»:\n{screen(view)[-1200:]}"]
         self.typed("\x1b[21~", view)                     # F10: la otra tecla de salida
         report.append(f"sale con F10: {wait_until(lambda: view.readiness() is State.READY, 5)}")

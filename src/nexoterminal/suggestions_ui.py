@@ -143,7 +143,34 @@ class SuggestionController:
         if anchor is not None and anchor[1] == row and anchor[0] <= col \
                 and padded[:anchor[0]].rstrip().endswith(prompt.text.rstrip()):
             return padded[anchor[0]:]      # prompt precedido de salida sin salto de línea
-        return None                        # prompt secundario, línea partida, otro texto
+        return self._wrapped_line(col, row)
+
+    def _wrapped_line(self, col, row):
+        """Línea lógica que el ajuste visual reparte en varias filas, o None.
+
+        VTE devuelve el rango ancla→cursor sin saltos de línea cuando las filas solo
+        están ajustadas; un salto real (prompt secundario de una orden multilínea)
+        aparece como «\\n» y entonces no se sugiere nada, como antes.
+        """
+        t, prompt = self.terminal, self.view.prompt
+        anchor = prompt.anchor
+        if anchor is None or row <= anchor[1]:
+            return None
+        acol, arow = anchor
+        head = (t.get_text_range_format(Vte.Format.TEXT, arow, 0, arow, acol)[0] or "") \
+            if acol else ""
+        head = head.split("\n")[0].rstrip()
+        expected = prompt.text.rstrip()
+        # El prompt sigue justo antes del ancla (si el propio prompt ocupa varias filas,
+        # en la fila del ancla solo está su final).
+        if not head or not (head.endswith(expected) or expected.endswith(head)):
+            return None
+        text = t.get_text_range_format(Vte.Format.TEXT, arow, acol, row, col)[0] or ""
+        rest = t.get_text_range_format(Vte.Format.TEXT, row, col, row + 1,
+                                       t.get_column_count())[0] or ""
+        if "\n" in text or rest.strip() or not _narrow(text):
+            return None                    # orden multilínea, texto tras el cursor, anchos
+        return text
 
     def _compute(self):
         self._idle = 0

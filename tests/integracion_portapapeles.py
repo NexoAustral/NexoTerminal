@@ -28,6 +28,7 @@ os.environ.setdefault("NEXOTERMINAL_LANGUAGE", "es")
 
 import json
 import os
+import shlex
 import shutil
 import signal
 import subprocess
@@ -276,10 +277,8 @@ class Base(unittest.TestCase):
     def show(self, view, text):
         """Imprime ``text`` en una fila propia tras limpiar; devuelve su fila."""
         self.ready(view)
-        view.run_command("clear")
-        self.ready(view)
-        pump(0.2)
-        view.run_command(f"printf '%s\\n' '{text}'")
+        # Una sola orden: sin carrera entre «clear» y la impresión.
+        view.run_command(f"clear && printf '%s\\n' {shlex.quote(text)}")
         self.assertTrue(wait_until(lambda: text in lines(view), 5), lines(view))
         self.ready(view)
         return lines(view).index(text)

@@ -30,6 +30,10 @@ las funciones ni en el diseño aprobados, salvo lo indicado.
   interfaz («user@computer:~/project»).
 - Paquete: depende explícitamente de `librsvg2-common` (cargador SVG de los iconos), que GTK
   solo recomienda; sin él, una instalación sin recomendados no dibujaba los iconos.
+- Sugerencias: dejaban de aparecer cuando la orden escrita ocupaba más de una fila visual
+  (ajuste de línea, p. ej. con un prompt largo). Ahora se reconstruye la línea lógica desde
+  el final del prompt; una orden realmente multilínea (prompt secundario) sigue sin
+  sugerencias.
 - Wayland nativo: GTK no permite leer ni fijar la posición de una ventana; NexoTerminal ya
   no guarda la posición (0, 0) que devuelve GTK y conserva la guardada en X11.
 

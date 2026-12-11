@@ -29,6 +29,9 @@ from nexoterminal import VERSION, about, i18n  # noqa: E402
 
 FONT_DIR = ROOT / "assets/fonts/pxplus-ibm-ega-8x14"
 HAS_DPKG = shutil.which("dpkg-deb") is not None
+# Usuarios y equipos genéricos de entornos de CI o imágenes base: no identifican a nadie.
+GENERIC_NAMES = {"runner", "runneradmin", "root", "ubuntu", "debian", "user", "admin",
+                 "localhost", "docker", "builder", "build"}
 HAS_XEPHYR = shutil.which("Xephyr") is not None
 
 
@@ -225,7 +228,10 @@ class PublishableFilesTest(unittest.TestCase):
                 self.assertNotRegex(rel, r"^(backups|dist|docs/pruebas|docs/capturas)/|"
                                          r"^CLAUDE\.md$|IBM EGA 8x14 - linux|bash_history|_history$|\.log$")
                 data = (copy / rel).read_bytes()
-                for secret in {home, f"/home/{user}/"} | ({user, host} if len(user) > 3 else set()):
+                # Los nombres genéricos de las máquinas de CI («runner», «ubuntu»…) aparecen
+                # legítimamente en la documentación; las rutas personales se comprueban siempre.
+                names = {n for n in (user, host) if len(n) > 3 and n.lower() not in GENERIC_NAMES}
+                for secret in {home, f"/home/{user}/"} | names:
                     self.assertNotIn(secret.encode(), data, rel)
                 self.assertIsNone(re.search(rb"[A-Za-z0-9._%+-]+@gmail\.com", data), rel)
 
