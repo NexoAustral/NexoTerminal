@@ -1,6 +1,6 @@
 # NexoTerminal
 
-Emulador de terminal nativo, ligero y moderno de **NexoAustral** para Linux Mint (Cinnamon, X11).
+Emulador de terminal nativo, ligero y moderno de **NexoAustral** para Linux Mint (Cinnamon).
 Usa el mismo motor que GNOME Terminal (VTE) y añade una barra lateral minimalista de herramientas.
 
 > Versión 1.0.0. Licencia **GPL-3.0-only** (la fuente PxPlus incluida: CC BY-SA 4.0, ver [Créditos](#créditos-y-licencias-de-terceros)).
@@ -37,10 +37,18 @@ pide confirmación, como al cerrar una ventana). No se cierra nada hasta pulsarl
 
 - **Verificado:** Linux Mint 22.3 (Cinnamon, X11) con Python 3.12, GTK 3.24, VTE 0.76 y
   Bash 5.2.
+- **Wayland (backend nativo de GTK, sin XWayland):** las pruebas automáticas pasan en un
+  compositor Wayland aislado (`muffin` de Cinnamon, anidado) con teclado real: atajos, menús,
+  ventanas nuevas, portapapeles y selección primaria con otros clientes Wayland,
+  portapapeles conservado al cerrar, fuente «CMD clásico», transparencia y reinicio. **Aún
+  sin verificar en una sesión de escritorio Wayland real.** Diferencias conocidas: la
+  posición de la ventana la decide el compositor (no se restaura ni se guarda) y una ventana
+  no puede tomar el foco por sí misma.
 - **Sin verificar todavía:** otras distribuciones (incluidas Ubuntu y Debian, que comparten
-  el formato de paquete), otros escritorios y Wayland.
+  el formato de paquete) y otros escritorios.
 - En ejecución: `python3` (≥ 3.10), `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-3.0`, `gir1.2-vte-2.91`,
-  `gir1.2-pango-1.0` y `bash` (≥ 5.1), todos ya presentes en Linux Mint 22.3.
+  `gir1.2-pango-1.0`, `librsvg2-common` (iconos SVG) y `bash` (≥ 5.1), todos ya presentes en
+  Linux Mint 22.3.
 - Solo para compilar: `dpkg-deb` y `gettext` (`msgfmt`).
 
 ## Compilar e instalar (paquete .deb)
@@ -284,7 +292,8 @@ python3 tests/snapshot.py /tmp/captura.png               # captura para revisió
 Las pruebas usan una configuración y un historial temporales: no tocan los del usuario.
 Necesitan sesión gráfica (o `xvfb-run`) y las traducciones compiladas (`sh po/compile.sh`); las
 que hacen clics reales o reinician la aplicación solo se ejecutan dentro de un servidor
-`Xephyr` privado y se omiten si no está instalado.
+`Xephyr` privado, y la de Wayland dentro de un compositor `muffin` o `mutter` anidado; se
+omiten si esos programas no están instalados.
 
 ## Acerca de NexoTerminal
 

@@ -19,7 +19,7 @@ body:
     id: system
     attributes:
       label: Sistema (distribución, escritorio, X11/Wayland)
-      placeholder: Linux Mint 22.3 Cinnamon, X11
+      placeholder: Linux Mint 22.3 Cinnamon, X11 (o Wayland)
     validations:
       required: true
   - type: textarea

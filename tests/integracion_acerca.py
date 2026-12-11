@@ -157,8 +157,16 @@ def run():
         check("diálogo nativo de GTK", isinstance(dialog, Gtk.AboutDialog), type(dialog))
         check("transitorio de la ventana principal", dialog.get_transient_for() is win)
         check("modal", dialog.get_modal())
+        icon_info = Gtk.IconTheme.get_default().lookup_icon("tech.nexoaustral.NexoTerminal",
+                                                            128, 0)
+        icon_file = icon_info.get_filename() if icon_info else None
         check("icono oficial", dialog.get_logo_icon_name() == "tech.nexoaustral.NexoTerminal",
-              dialog.get_logo_icon_name())
+              f"{dialog.get_logo_icon_name()} — archivo: {icon_file} — "
+              f"XDG_DATA_DIRS={os.environ.get('XDG_DATA_DIRS')}")
+        if PHASE == "paquete":
+            # El del paquete extraído, no una copia instalada en el sistema.
+            check("icono oficial del paquete", (icon_file or "").startswith(
+                os.environ["NEXO_ACERCA_RAIZ"]), icon_file)
         check("nombre", dialog.get_program_name() == "NexoTerminal")
         check("versión dinámica", dialog.get_version() == VERSION, dialog.get_version())
         comments = dialog.get_comments()

@@ -33,8 +33,13 @@ jobs:
           # Solo pruebas: servidor X virtual, servidor X anidado privado (clics reales
           # con XTest), gestor de ventanas, cliente X en Python, sesión D-Bus, fuentes y
           # los programas interactivos que las pruebas abren dentro del terminal.
+          # fonts-noto-cjk: el respaldo Unicode del perfil CMD clásico necesita alguna
+          # fuente con caracteres CJK (en Linux Mint viene instalada).
           TESTS="xvfb xserver-xephyr metacity python3-xlib dbus-x11 fonts-dejavu-core
-                 fonts-liberation htop nano vim openssh-client sudo git"
+                 fonts-liberation fonts-noto-cjk htop nano vim openssh-client sudo git
+                 mutter"
+          # mutter: compositor Wayland real para la suite Wayland nativa (anidado en un
+          # Xephyr, sin XWayland); no se usa como escritorio.
           sudo apt-get install -y --no-install-recommends $RUNTIME $BUILD $TESTS
 
       - name: Comprobar el entorno de Python
@@ -61,6 +66,20 @@ jobs:
             echo "sudo acepta una contraseña vacía" >&2; exit 1
           fi
           sudo -n /usr/bin/id -u
+
+      # La prueba de portapapeles con Firefox lo aísla sin red con «unshare -rn». Ubuntu
+      # 24.04 restringe por defecto los espacios de nombres de usuario sin privilegios
+      # (AppArmor); se permite solo en esta máquina temporal de la CI. Firefox es el .deb
+      # de la imagen del runner (ppa:mozillateam), no un Snap.
+      - name: Firefox aislado para la prueba de portapapeles
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          unshare -rn true
+          command -v firefox && readlink -f "$(command -v firefox)"
+          case "$(readlink -f "$(command -v firefox)")" in
+            /snap/*) echo "Firefox es un Snap: no se puede aislar con unshare" >&2; exit 1;;
+          esac
+          firefox --version
 
       - name: Traducciones (locale/ no se versiona)
         run: sh po/compile.sh

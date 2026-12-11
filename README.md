@@ -1,7 +1,7 @@
 # NexoTerminal
 
 A native, lightweight and modern terminal emulator for Linux by **NexoAustral**
-(<https://nexoaustral.tech>), made for Linux Mint (Cinnamon, X11). It uses the same engine as
+(<https://nexoaustral.tech>), made for Linux Mint (Cinnamon). It uses the same engine as
 GNOME Terminal (VTE) and adds a minimal tool sidebar, safe quick launchers, inline suggestions
 that never execute anything, a configurable prompt and a status bar.
 
@@ -39,10 +39,17 @@ closing a window). Nothing is closed until you press it.
 
 - **Verified:** Linux Mint 22.3 (Cinnamon, X11) with Python 3.12, GTK 3.24, VTE 0.76 and
   Bash 5.2.
+- **Wayland (native GTK backend, without XWayland):** the automated tests pass in an
+  isolated Wayland compositor (Cinnamon's `muffin`, nested) with real keyboard input:
+  shortcuts, menus, new windows, clipboard and primary selection with other Wayland
+  clients, clipboard kept after closing, «Classic CMD» font, transparency and restart. **Not
+  yet verified in a real Wayland desktop session.** Known differences: the window position
+  is decided by the compositor (it is neither restored nor saved), and a window cannot take
+  the focus by itself.
 - **Not verified yet:** other distributions (including Ubuntu and Debian, which share the
-  package format), other desktops and Wayland. Reports are welcome.
+  package format) and other desktops. Reports are welcome.
 - Run time: `python3` (≥ 3.10), `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-3.0`,
-  `gir1.2-vte-2.91`, `gir1.2-pango-1.0`
+  `gir1.2-vte-2.91`, `gir1.2-pango-1.0`, `librsvg2-common` (SVG icons)
   and `bash` (≥ 5.1), all already present on Linux Mint 22.3.
 - Build time only: `dpkg-deb` and `gettext` (`msgfmt`).
 
@@ -283,8 +290,9 @@ python3 tests/snapshot.py /tmp/capture.png               # capture for visual re
 
 The tests use a temporary configuration and history: they do not touch the user's. They need
 a graphical session (or `xvfb-run`) and compiled translations (`sh po/compile.sh`); the suites
-that click or restart the application run only inside a private `Xephyr` server and are
-skipped when it is not installed.
+that click or restart the application run only inside a private `Xephyr` server, and the
+Wayland suite inside a nested `muffin` or `mutter` compositor; they are skipped when those
+programs are not installed.
 
 ## About NexoTerminal
 

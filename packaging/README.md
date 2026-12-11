@@ -25,9 +25,11 @@ Se construye con `dpkg-deb`, sin privilegios y sin herramientas adicionales.
 | `/usr/share/doc/nexoterminal/` | `copyright` (DEP-5), README, CREDITS, registros de cambios |
 
 `postinst` compila el bytecode de Python; `prerm` lo elimina. Ninguno de los dos toca datos
-de usuarios. Dependencias: `python3`, `python3-gi`, `gir1.2-gtk-3.0`, `gir1.2-vte-2.91`,
-`gir1.2-pango-1.0` y `bash`, todas ya presentes en Linux Mint 22.3. Sugeridos (no se
-instalan): `nemo` y `fonts-terminus`.
+de usuarios. Dependencias de ejecución: `python3`, `python3-gi`, `python3-gi-cairo`,
+`gir1.2-gtk-3.0`, `gir1.2-vte-2.91`, `gir1.2-pango-1.0`, `librsvg2-common` (cargador SVG de
+GdkPixbuf para los iconos; en GTK solo es «Recommends») y `bash`, todas ya presentes en Linux
+Mint 22.3. Sugeridos (no se instalan): `nemo` y `fonts-terminus`. Para compilar el paquete:
+`dpkg-deb` y `gettext`. Las dependencias de las pruebas están en `.github/workflows/ci.yml`.
 
 Las dos acciones de Nemo son la **misma** opción en sus dos contextos. No existe ninguna
 variante «Classic»: CMD clásico es solo una tipografía en Preferencias. Nemo pasa la ruta

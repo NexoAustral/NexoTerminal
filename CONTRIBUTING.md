@@ -19,7 +19,9 @@ al enviar una contribución aceptas publicarla bajo esa licencia.
    `# SPDX-License-Identifier: GPL-3.0-only`.
 3. Textos de interfaz **en inglés** con `i18n._()` (son los originales); las traducciones
    están en `po/` (`sh po/update.sh`, traducir, `sh po/compile.sh`). Ver `docs/i18n.md`.
-4. Ejecuta las pruebas (abren ventanas unos segundos; necesitan sesión gráfica o `xvfb-run`):
+4. Ejecuta las pruebas (abren ventanas unos segundos; necesitan sesión gráfica o `xvfb-run`;
+   las de clics reales usan un `Xephyr` privado y las de Wayland un `muffin` o `mutter`
+   anidado; la lista completa de dependencias de prueba está en `.github/workflows/ci.yml`):
    ```bash
    python3 -m unittest discover -s tests -p "test_*.py" -v
    sh packaging/build-deb.sh

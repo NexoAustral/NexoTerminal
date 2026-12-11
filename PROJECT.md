@@ -9,7 +9,8 @@ rutas y nombres del equipo de desarrollo). Las referencias a ellos en este docum
 indican solo dónde quedó constancia.
 
 ## Objetivo
-Emulador de terminal nativo, ligero y estable para Linux Mint 22.3 Cinnamon (X11), con la
+Emulador de terminal nativo, ligero y estable para Linux Mint 22.3 Cinnamon (X11; Wayland
+nativo de GTK en validación), con la
 sencillez y compatibilidad de GNOME Terminal más una barra lateral minimalista de herramientas.
 
 ## Pila técnica
@@ -216,6 +217,11 @@ para sugerir solo cuando el shell está en su prompt.
 | D95 | (1.0.0) Los enlaces de «Acerca de» solo se abren al pulsarlos, solo `https`/`http`, con el navegador predeterminado y el `LANGUAGE` original del sistema | Ninguna conexión propia; el idioma de la interfaz no se impone a otros programas |
 | D96 | (1.0.0) Se conserva la fuente PxPlus IBM EGA 8x14 (decisión del titular tras la auditoría). Se documenta su procedencia histórica (IBM EGA, 1984) y la incertidumbre sobre los derechos de los diseños originales en `NOTICE.md`, `THIRD_PARTY_LICENSES.md`, `CREDITS.md`, `debian/copyright` y «Acerca de», sin afirmar autorización de IBM | Transparencia sin afirmaciones jurídicas no verificadas |
 | D97 | (1.0.0) Los informes internos de pruebas, las capturas de revisión, los informes por etapas y de auditoría, las reglas del asistente de desarrollo y las copias de seguridad no se publican (ver `.gitignore`); las capturas públicas (`docs/screenshots/`) se generan con `tests/capturas_publicas.py` en Xephyr con un HOME temporal y nombres visibles neutros | Contienen rutas y nombres del equipo de desarrollo |
+| D98 | (1.0.0) `librsvg2-common` es dependencia explícita del paquete | Los iconos son SVG cargados con GdkPixbuf; GTK solo lo recomienda y una instalación sin recomendados (como la CI) no los dibujaba |
+| D99 | (1.0.0) Wayland nativo sin código específico: GTK elige el backend; nada impone `GDK_BACKEND` ni `DISPLAY`. `appearance.is_wayland()` detecta el backend por el tipo de la pantalla (`GObject.type_name`), sin cargar bibliotecas de X11 ni de Wayland | Compatibilidad sin depender de XWayland ni alterar el entorno del usuario |
+| D100 | (1.0.0) En Wayland no se lee ni se fija la posición de la ventana (la decide el compositor; GTK devuelve 0,0): se conserva la guardada | Evita perder la posición de X11 al usar una sesión Wayland |
+| D101 | (1.0.0) Pruebas Wayland en un compositor real y aislado: `muffin`/`mutter --wayland --nested --no-x11` en un Xephyr privado, D-Bus propio, `GSETTINGS_BACKEND=memory`, `GIO_USE_VFS=local`, `XDG_RUNTIME_DIR` temporal y clientes sin `DISPLAY` (XWayland no cuenta como validación). Teclado real con XTest en el Xephyr | Validación nativa sin tocar la sesión, Cinnamon ni el sistema |
+| D102 | (1.0.0) CI: dependencias de ejecución, compilación y prueba separadas; sudo con petición real solo para `/usr/bin/true`; espacios de nombres de usuario permitidos solo en la máquina temporal (Firefox aislado); fuentes CJK; mutter para Wayland | Reproducir en Ubuntu 24.04 las condiciones del equipo verificado sin omitir pruebas |
 
 
 ## Desviaciones respecto al diseño aprobado
@@ -260,5 +266,8 @@ Cada etapa tiene su informe de pruebas y su copia verificada en los registros in
      0.3.0-beta.6) y reinicio para aplicar el idioma (0.3.0-beta.7) — **aprobada** (ver
      [docs/i18n.md](docs/i18n.md)).
 3.3. Auditoría previa a la publicación y versión 1.0.0 (ventana «Acerca de», avisos de
-     licencias) — **preparada**, pendiente de aprobación final.
+     licencias) — **aprobada e instalada localmente**; en el repositorio privado
+     NexoAustral/NexoTerminal; sin publicar.
+3.4. Corrección de GitHub Actions, dependencia `librsvg2-common` y Wayland nativo —
+     **en curso** (la CI de GitHub aún no se ha validado con estos cambios).
 4. Publicación en GitHub — pendiente de autorización expresa.

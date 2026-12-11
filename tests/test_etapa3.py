@@ -162,7 +162,10 @@ class DebianPackageTest(unittest.TestCase):
                               text=True, check=True).stdout
         self.assertIn("Architecture: all", info)
         self.assertIn(f"Version: {DEB_VERSION}", info)
-        for dep in ("python3", "python3-gi", "gir1.2-gtk-3.0", "gir1.2-vte-2.91", "bash"):
+        # librsvg2-common: cargador SVG de GdkPixbuf para los iconos (en GTK solo es
+        # «Recommends»; sin él los iconos no se dibujan).
+        for dep in ("python3", "python3-gi", "gir1.2-gtk-3.0", "gir1.2-vte-2.91", "bash",
+                    "librsvg2-common"):
             self.assertRegex(info, rf"Depends:.*\b{re.escape(dep)}\b")
         self.assertNotRegex(info, r"(?m)^(Pre-Depends|Conflicts|Replaces|Breaks|Provides):")
 

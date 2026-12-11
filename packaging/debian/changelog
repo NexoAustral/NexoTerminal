@@ -9,7 +9,10 @@ nexoterminal (1.0.0) noble; urgency=medium
   * The colour scheme preview shows its sample prompt in the interface
     language (it was always in Spanish).
   * Package: adds the full GPL-3.0 text, NOTICE.md and
-    THIRD_PARTY_LICENSES.md to the documentation.
+    THIRD_PARTY_LICENSES.md to the documentation, and depends on
+    librsvg2-common (SVG loader for the icons, only recommended by GTK).
+  * Native Wayland: the window position, which GTK cannot read or set on
+    Wayland, is no longer saved as (0, 0).
   * No other changes.
 
  -- NexoAustral <contacto@nexoaustral.tech>  Thu, 10 Dec 2026 12:00:00 -0300

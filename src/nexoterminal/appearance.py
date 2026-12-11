@@ -13,7 +13,7 @@ gi.require_version("PangoCairo", "1.0")
 gi.require_version("Vte", "2.91")
 import os  # noqa: E402
 
-from gi.repository import Gdk, Gio, GLib, Gtk, Pango, PangoCairo, Vte  # noqa: E402
+from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango, PangoCairo, Vte  # noqa: E402
 
 from . import fonts, schemes  # noqa: E402
 from .theme import rgba  # noqa: E402
@@ -162,6 +162,13 @@ DEFAULT_DPI = 96.0
 def pixel_font_cell(family: str) -> tuple:
     """Celda nativa (ancho, alto) en píxeles de una fuente pixelada, o (0, 0)."""
     return PIXEL_FONTS.get(family, (0, (0, 0)))[1]
+
+
+def is_wayland(display=None) -> bool:
+    """True si GTK usa el backend Wayland nativo (no XWayland). Se detecta por el tipo
+    de la pantalla, sin cargar bibliotecas de X11 ni de Wayland."""
+    display = display or Gdk.Display.get_default()
+    return bool(display) and GObject.type_name(display.__gtype__).startswith("GdkWayland")
 
 
 def screen_dpi() -> float:

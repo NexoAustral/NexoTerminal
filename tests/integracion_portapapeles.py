@@ -491,11 +491,20 @@ class ClipboardTest(Base):
     def run_isolated(self, argv, env_extra, wm_class):
         env = dict(os.environ, **env_extra)
         env.pop("DBUS_SESSION_BUS_ADDRESS", None)
+        # La salida del programa se guarda para diagnosticar si no aparece la ventana.
+        log_path = _TMP / f"{wm_class}.log"
+        log = open(log_path, "wb")
+        self.addCleanup(log.close)
         proc = subprocess.Popen(argv, env=env, start_new_session=True,
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                stdout=log, stderr=subprocess.STDOUT)
         self.addCleanup(self.stop_group, proc)
         xid = self.input.find_window(wm_class, timeout=40)
-        self.assertIsNotNone(xid, f"no apareció la ventana de {wm_class}")
+        if xid is None:
+            log.flush()
+            tail = log_path.read_text(errors="replace")[-2000:]
+            self.fail(f"no apareció la ventana de {wm_class} (código de salida: {proc.poll()}; "
+                      f"DISPLAY={env.get('DISPLAY')}, XAUTHORITY={env.get('XAUTHORITY')})\n"
+                      f"orden: {' '.join(argv)}\nsalida:\n{tail}")
         pump(2)
         return xid
 
@@ -532,8 +541,15 @@ class ClipboardTest(Base):
             't.addEventListener("input",show);'
             'addEventListener("load",()=>{t.focus();t.select();show()});</script>',
             encoding="utf-8")
+        # Sin red (espacio de nombres propio) y con perfil temporal. Ubuntu 24.04 restringe
+        # por defecto los espacios de nombres de usuario sin privilegios (AppArmor): sin
+        # ellos la prueba no puede aislar Firefox y debe fallar con la causa, no omitirse.
+        check = subprocess.run(["unshare", "-rn", "true"], capture_output=True, text=True)
+        self.assertEqual(check.returncode, 0, "unshare -rn no está disponible (¿espacios de "
+                         "nombres de usuario restringidos? kernel.apparmor_restrict_"
+                         f"unprivileged_userns): {check.stderr.strip()}")
         argv = ["unshare", "-rn", "firefox", "--no-remote", "--new-instance",
-                "--profile", str(profile), page.as_uri()]      # sin red, perfil temporal
+                "--profile", str(profile), page.as_uri()]
         xid = self.run_isolated(argv, {"MOZ_ENABLE_WAYLAND": "0"}, "firefox")
         self.assertTrue(wait_until(lambda: self.input.title(xid).startswith("V:"), 20))
         value = lambda: urllib.parse.unquote(self.input.title(xid)[2:].rsplit(" — ", 1)[0])

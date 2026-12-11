@@ -11,7 +11,7 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import APP_NAME, dialogs, i18n, prompt as prompt_mod, readiness  # noqa: E402
+from . import APP_NAME, appearance, dialogs, i18n, prompt as prompt_mod, readiness  # noqa: E402
 from .i18n import _  # noqa: E402
 from . import statusbar as status  # noqa: E402
 from . import favorites as favorites_mod  # noqa: E402
@@ -875,7 +875,9 @@ class MainWindow(Gtk.ApplicationWindow):
             return
         self.set_default_size(geom.width, geom.height)
         # La posición solo se restaura en la primera ventana (las demás se escalonan).
-        if geom.x >= 0 and geom.y >= 0 and len(self.app.get_windows()) <= 1:
+        # En Wayland la coloca el compositor: un cliente no puede leerla ni fijarla.
+        if (geom.x >= 0 and geom.y >= 0 and len(self.app.get_windows()) <= 1
+                and not appearance.is_wayland(self.get_display())):
             self.move(geom.x, geom.y)
         if geom.maximized:
             self.maximize()
@@ -885,7 +887,11 @@ class MainWindow(Gtk.ApplicationWindow):
         # Solo se anota en memoria; se escribe una vez al cerrar la ventana.
         if not (self._maximized or self._fullscreen):
             w, h = self.get_size()
-            x, y = self.get_position()
+            if appearance.is_wayland(self.get_display()):
+                # GTK devuelve (0, 0): se conserva la posición guardada (p. ej. de X11).
+                x, y = self._geometry.x, self._geometry.y
+            else:
+                x, y = self.get_position()
             self._geometry = Geometry(w, h, x, y, False)
         return False
 

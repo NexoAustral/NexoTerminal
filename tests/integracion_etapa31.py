@@ -455,8 +455,20 @@ class Etapa31Test(unittest.TestCase):
         ega = fontset.get_font(ord("A")).describe().get_family()
         self.assertEqual(ega, "PxPlus IBM EGA 8x14")
         self.assertEqual(fontset.get_font(ord("ñ")).describe().get_family(), ega)
+        # Requisito del entorno: alguna fuente del sistema debe tener «日» (en Linux
+        # Mint, fonts-noto-cjk). Sin ella no hay respaldo posible en ningún terminal.
+        font_map = context.get_font_map()
+        language = Pango.Language.get_default()
+
+        def has_han(name):
+            font = font_map.load_font(context, Pango.FontDescription.from_string(f"{name} 12"))
+            return font is not None and (font.get_coverage(language).get(ord("日"))
+                                         != Pango.CoverageLevel.NONE)
+        covering = sorted(f.get_name() for f in font_map.list_families() if has_han(f.get_name()))
+        self.assertTrue(covering, "ninguna fuente del sistema contiene «日» (p. ej. "
+                                  "fonts-noto-cjk): el respaldo Unicode no se puede comprobar")
         other = fontset.get_font(ord("日")).describe().get_family()
-        self.assertNotEqual(other, ega)
+        self.assertNotEqual(other, ega, f"respaldo de «日»; fuentes que lo tienen: {covering}")
         # El sistema avisa de un cambio de fuentes: GTK recarga fontconfig (se
         # pierden las fuentes de aplicación) y NexoTerminal vuelve a registrarla.
         settings = Gtk.Settings.get_default()

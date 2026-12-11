@@ -2,7 +2,7 @@
 
 Formato basado en *Keep a Changelog*. Versionado semántico.
 
-## [1.0.0] — 2026-12-10 — Primera versión oficial
+## [1.0.0] — sin publicar todavía — Primera versión oficial
 
 Parte de la 0.3.0-beta.7 aprobada (copia completa e instalador conservados). Sin cambios en
 las funciones ni en el diseño aprobados, salvo lo indicado.
@@ -28,6 +28,20 @@ las funciones ni en el diseño aprobados, salvo lo indicado.
 - La vista previa de esquemas de colores mostraba su prompt de ejemplo en español
   («usuario@equipo:~/proyecto») con la interfaz en inglés; ahora sigue el idioma de la
   interfaz («user@computer:~/project»).
+- Paquete: depende explícitamente de `librsvg2-common` (cargador SVG de los iconos), que GTK
+  solo recomienda; sin él, una instalación sin recomendados no dibujaba los iconos.
+- Wayland nativo: GTK no permite leer ni fijar la posición de una ventana; NexoTerminal ya
+  no guarda la posición (0, 0) que devuelve GTK y conserva la guardada en X11.
+
+### Pruebas e integración continua
+- GitHub Actions: dependencias de ejecución, compilación y prueba separadas; Python del
+  sistema; petición de contraseña de sudo real y controlada; Firefox aislado; fuentes CJK;
+  `actions/checkout@v7` y `actions/upload-artifact@v7` (Node.js 24).
+- Pruebas corregidas: privacidad en un clon, sudo (indicador y pestaña correctos), htop
+  (espera a su interfaz y diagnóstico), icono desde el paquete extraído (como una
+  instalación real), requisito de una fuente CJK y diagnóstico de Firefox.
+- Nueva suite Wayland nativa (`test_wayland.py`, `integracion_wayland.py`,
+  `apoyo_wayland.py`) en un compositor anidado y aislado, con teclado real.
 
 ### Documentación
 - README en inglés y en español: capturas, compatibilidad verificada (solo Linux Mint 22.3),

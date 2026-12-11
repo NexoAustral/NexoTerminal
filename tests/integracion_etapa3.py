@@ -74,6 +74,39 @@ def screen(view):
     return view.terminal.get_text_format(Vte.Format.TEXT) or ""
 
 
+def htop_diagnostics(view):
+    """Estado del PTY y de sus procesos cuando un programa no termina (solo lectura)."""
+    import termios
+    lines = []
+    try:
+        fd = view.terminal.get_pty().get_fd()
+        tty = os.ttyname(fd) if os.isatty(fd) else None
+    except OSError:
+        fd, tty = None, None
+    shell = view.session.pid
+    lines.append(f"shell {shell}, primer plano {view.session.foreground_pgrp()}, "
+                 f"estado {view.readiness()}, tty {tty}")
+    if fd is not None:
+        lflag = termios.tcgetattr(fd)[3]
+        lines.append("lflag: " + " ".join(n for n in ("ICANON", "ECHO", "ISIG", "IEXTEN")
+                                          if lflag & getattr(termios, n)))
+    ps = subprocess.run(["ps", "-o", "pid,ppid,pgid,tpgid,stat,wchan:24,etime,args", "-s",
+                         str(shell)], capture_output=True, text=True)
+    lines.append(ps.stdout.strip() or ps.stderr.strip())
+    for line in ps.stdout.splitlines()[1:]:
+        pid = line.split()[0]
+        if "htop" in line:
+            try:
+                status = open(f"/proc/{pid}/status").read().splitlines()
+                lines.append("htop " + " | ".join(x for x in status if x.startswith(
+                    ("State", "SigBlk", "SigIgn", "SigCgt"))))
+            except OSError as exc:
+                lines.append(f"htop {pid}: {exc}")
+    version = subprocess.run(["htop", "--version"], capture_output=True, text=True)
+    lines.append("versión: " + (version.stdout or version.stderr).strip().splitlines()[0])
+    return "\n".join(lines)
+
+
 def key(keyval, state=0):
     return SimpleNamespace(keyval=keyval, state=Gdk.ModifierType(state))
 
@@ -257,9 +290,21 @@ class Etapa3ValidationTest(unittest.TestCase):
         # perderse y htop no se cerraría.
         self.assertTrue(wait_until(lambda: "Tasks:" in screen(view) and "Quit" in screen(view),
                                    15), screen(view)[-400:])
-        self.assert_no_suggestions_in_program(view)
+        drawn = screen(view)
+        self.assert_no_suggestions_in_program(view)        # teclea «git » en htop
+        pump(0.5)
+        after_keys = screen(view)
         self.typed("q", view)
-        self.ready(view, 15)
+        if wait_until(lambda: view.readiness() is State.READY, 15):
+            return
+        # Diagnóstico para la CI (la prueba sigue fallando): qué hay en primer plano,
+        # en qué estado está htop, si recibió las teclas y si responde a F10.
+        report = [htop_diagnostics(view),
+                  f"pantalla cambió con «git »: {after_keys != drawn}",
+                  f"pantalla tras «q»:\n{screen(view)[-1200:]}"]
+        self.typed("\x1b[21~", view)                     # F10: la otra tecla de salida
+        report.append(f"sale con F10: {wait_until(lambda: view.readiness() is State.READY, 5)}")
+        self.fail("htop no terminó con «q»\n" + "\n".join(report))
 
     # -------------------------------------------------- procesos y pestañas
     def test_08_long_running_process(self):

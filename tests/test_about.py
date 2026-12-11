@@ -263,8 +263,13 @@ class AboutWindowSuite(unittest.TestCase):
                     extracted = Path(tmp) / "raiz"
                     subprocess.run(["dpkg-deb", "-x", str(next(out.glob("*.deb"))),
                                     str(extracted)], check=True)
-                    phases.append(("paquete", {"NEXO_ACERCA_SRC": str(
-                        extracted / "usr/share/nexoterminal/src")}))
+                    # Como una instalación real: los datos del paquete (icono en hicolor,
+                    # entrada de menú…) en XDG_DATA_DIRS, antes que los del sistema.
+                    data_dirs = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+                    phases.append(("paquete", {
+                        "NEXO_ACERCA_SRC": str(extracted / "usr/share/nexoterminal/src"),
+                        "NEXO_ACERCA_RAIZ": str(extracted),
+                        "XDG_DATA_DIRS": f"{extracted / 'usr/share'}:{data_dirs}"}))
                 for phase, extra in phases:
                     env = dict(base, NEXO_ACERCA_DIR=tmp, NEXO_ACERCA_FASE=phase, **extra)
                     proc = subprocess.run([sys.executable, str(ROOT / "tests/integracion_acerca.py")],
