@@ -1,5 +1,9 @@
 # NexoTerminal
 
+[![CI](https://github.com/NexoAustral/NexoTerminal/actions/workflows/ci.yml/badge.svg)](https://github.com/NexoAustral/NexoTerminal/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/NexoAustral/NexoTerminal)](https://github.com/NexoAustral/NexoTerminal/releases/latest)
+[![License: GPL-3.0-only](https://img.shields.io/github/license/NexoAustral/NexoTerminal)](LICENSE)
+
 A native, lightweight and modern terminal emulator for Linux by **NexoAustral**
 (<https://nexoaustral.tech>), made for Linux Mint (Cinnamon). It uses the same engine as
 GNOME Terminal (VTE) and adds a minimal tool sidebar, safe quick launchers, inline suggestions
@@ -53,10 +57,30 @@ closing a window). Nothing is closed until you press it.
   and `bash` (≥ 5.1), all already present on Linux Mint 22.3.
 - Build time only: `dpkg-deb` and `gettext` (`msgfmt`).
 
-## Build and install (.deb package)
+## Download and install
 
-There are no published binary releases yet: build the package from the source code. The
-build needs no root privileges, uses an explicit list of files and is reproducible (two
+The recommended way to install NexoTerminal is the `.deb` package published on
+**[GitHub Releases](https://github.com/NexoAustral/NexoTerminal/releases/latest)**. Each
+release includes the installer and its SHA-256 checksum file:
+
+- `nexoterminal_1.0.0_all.deb`
+- `nexoterminal_1.0.0_all.deb.sha256`
+
+Download both files into the same folder, verify the checksum and install:
+
+```bash
+sha256sum -c nexoterminal_1.0.0_all.deb.sha256    # must print: nexoterminal_1.0.0_all.deb: OK
+sudo apt install ./nexoterminal_1.0.0_all.deb
+```
+
+Do not install the package if the check does not print `OK`: download it again from the
+Releases page. Use `apt` (not `dpkg -i`) so that the dependencies are installed
+automatically. The package is built for Linux Mint 22.3; see
+[Requirements and compatibility](#requirements-and-compatibility) for other systems.
+
+### Alternative: build the package from source
+
+The build needs no root privileges, uses an explicit list of files and is reproducible (two
 builds of the same source produce the same file).
 
 ```bash
@@ -64,6 +88,8 @@ sh packaging/build-deb.sh                     # → dist/nexoterminal_1.0.0_all.
 (cd dist && sha256sum -c nexoterminal_1.0.0_all.deb.sha256)
 sudo apt install ./dist/nexoterminal_1.0.0_all.deb
 ```
+
+### What the package installs
 
 The package installs:
 - the `nexoterminal` command;

@@ -1,7 +1,9 @@
 # PROJECT.md — NexoTerminal
 
 **Autor/marca:** NexoAustral · **Versión:** 1.0.0 · **Estado:** primera versión oficial,
-preparada y pendiente de aprobación final.
+**publicada** el 2026-12-11 en el repositorio público
+[NexoAustral/NexoTerminal](https://github.com/NexoAustral/NexoTerminal) (Release y tag
+`v1.0.0`, commit `be8d4d8`, instalador `.deb` y su SHA-256; CI n.º 4 correcta).
 
 Los informes de pruebas por etapas, las capturas de revisión y las copias de cada etapa
 aprobada son registros internos de desarrollo y no se publican en el repositorio (contienen
@@ -67,7 +69,7 @@ config/defaults.json          Valores predeterminados (esquema versión 2)
 packaging/                    Entrada de menú, icono, AppStream, manual, acciones de Nemo,
                               debian/ (control, scripts, copyright, changelog) y build-deb.sh
 dist/                         (3) Paquete .deb generado y su SHA-256 (excluido del repositorio)
-.github/                      (3) Plantillas de incidencias y CI (preparados, sin publicar)
+.github/                      (3) Plantillas de incidencias y CI (GitHub Actions, activa en el repositorio público)
 po/                           (2.1) Traducciones (plantilla y catálogos)
 tests/                        Unitarias, integración, medición, captura de pantalla
 backups/                      Copias completas verificadas de cada etapa aprobada (local, no se publica)
@@ -267,8 +269,27 @@ Cada etapa tiene su informe de pruebas y su copia verificada en los registros in
      0.3.0-beta.6) y reinicio para aplicar el idioma (0.3.0-beta.7) — **aprobada** (ver
      [docs/i18n.md](docs/i18n.md)).
 3.3. Auditoría previa a la publicación y versión 1.0.0 (ventana «Acerca de», avisos de
-     licencias) — **aprobada e instalada localmente**; en el repositorio privado
-     NexoAustral/NexoTerminal; sin publicar.
+     licencias) — **aprobada e instalada localmente** (entonces en un repositorio privado).
 3.4. Corrección de GitHub Actions, dependencia `librsvg2-common` y Wayland nativo —
-     **en curso** (la CI de GitHub aún no se ha validado con estos cambios).
-4. Publicación en GitHub — pendiente de autorización expresa.
+     **completada**: CI n.º 4 correcta sobre el commit `be8d4d8`.
+4. Publicación en GitHub — **completada** el 2026-12-11: repositorio público, Release y tag
+   `v1.0.0` con el instalador `.deb` y su SHA-256.
+
+## Próxima versión: propuestas para 1.1.0
+
+Registradas tras el lanzamiento; **sin implementar**. Ninguna se empieza sin aprobación
+expresa (trabajo por etapas). Recordatorio: el «CMD clásico» actual es solo un perfil
+tipográfico (D41); estas propuestas serían una etapa nueva.
+
+- Compatibilidad con órdenes de CMD.
+- `DIR` detallado, con tamaños, tipos y atributos.
+- Órdenes compatibles escritas indistintamente en mayúsculas o minúsculas.
+- `COLOR` mediante nombres y códigos clásicos.
+- Personalización gráfica de colores.
+- `EDIT` con editor configurable.
+- Evaluar `pyproject.toml`.
+- Evaluar Ruff y la comprobación de tipos.
+- Renombrar progresivamente las pruebas con nombres descriptivos.
+- Evaluar un repositorio APT firmado de NexoAustral.
+
+Descartado: `TYPE` no se incorporará.

@@ -1,5 +1,9 @@
 # NexoTerminal
 
+[![CI](https://github.com/NexoAustral/NexoTerminal/actions/workflows/ci.yml/badge.svg)](https://github.com/NexoAustral/NexoTerminal/actions/workflows/ci.yml)
+[![Última versión](https://img.shields.io/github/v/release/NexoAustral/NexoTerminal)](https://github.com/NexoAustral/NexoTerminal/releases/latest)
+[![License: GPL-3.0-only](https://img.shields.io/github/license/NexoAustral/NexoTerminal)](LICENSE)
+
 Emulador de terminal nativo, ligero y moderno de **NexoAustral** para Linux Mint (Cinnamon).
 Usa el mismo motor que GNOME Terminal (VTE) y añade una barra lateral minimalista de herramientas.
 
@@ -51,17 +55,39 @@ pide confirmación, como al cerrar una ventana). No se cierra nada hasta pulsarl
   Linux Mint 22.3.
 - Solo para compilar: `dpkg-deb` y `gettext` (`msgfmt`).
 
-## Compilar e instalar (paquete .deb)
+## Descargar e instalar
 
-Todavía no hay versiones binarias publicadas: el paquete se genera desde el código fuente,
-sin privilegios de administrador, con una lista explícita de archivos y de forma
-reproducible (dos compilaciones del mismo código dan el mismo archivo).
+La forma recomendada de instalar NexoTerminal es el paquete `.deb` publicado en
+**[GitHub Releases](https://github.com/NexoAustral/NexoTerminal/releases/latest)**. Cada
+versión incluye el instalador y su archivo de suma SHA-256:
+
+- `nexoterminal_1.0.0_all.deb`
+- `nexoterminal_1.0.0_all.deb.sha256`
+
+Descarga ambos archivos en la misma carpeta, verifica la suma e instala:
+
+```bash
+sha256sum -c nexoterminal_1.0.0_all.deb.sha256    # debe indicar «La suma coincide» (u «OK» en inglés)
+sudo apt install ./nexoterminal_1.0.0_all.deb
+```
+
+Si la verificación no indica que la suma coincide, no instales el paquete: descárgalo de
+nuevo desde la página de Releases. Usa `apt` (no `dpkg -i`) para que las dependencias se
+instalen automáticamente. El paquete está preparado para Linux Mint 22.3; para otros
+sistemas, ver [Requisitos y compatibilidad](#requisitos-y-compatibilidad).
+
+### Alternativa: compilar el paquete desde el código fuente
+
+La compilación no necesita privilegios de administrador, usa una lista explícita de archivos
+y es reproducible (dos compilaciones del mismo código dan el mismo archivo).
 
 ```bash
 sh packaging/build-deb.sh                                    # genera dist/…_all.deb
 (cd dist && sha256sum -c nexoterminal_1.0.0_all.deb.sha256)
 sudo apt install ./dist/nexoterminal_1.0.0_all.deb
 ```
+
+### Qué instala
 
 Instala:
 - la orden `nexoterminal`;

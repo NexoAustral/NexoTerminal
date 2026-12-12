@@ -2,7 +2,29 @@
 
 Formato basado en *Keep a Changelog*. Versionado semántico.
 
-## [1.0.0] — sin publicar todavía — Primera versión oficial
+## [Sin publicar] — Propuestas para 1.1.0
+
+Registradas tras el lanzamiento de 1.0.0; **ninguna está implementada todavía** y cada una
+requiere aprobación antes de empezar.
+
+- Compatibilidad con órdenes de CMD.
+- `DIR` detallado, con tamaños, tipos y atributos.
+- Órdenes compatibles escritas indistintamente en mayúsculas o minúsculas.
+- `COLOR` mediante nombres y códigos clásicos.
+- Personalización gráfica de colores.
+- `EDIT` con editor configurable.
+- Evaluar `pyproject.toml`.
+- Evaluar Ruff y la comprobación de tipos.
+- Renombrar progresivamente las pruebas con nombres descriptivos.
+- Evaluar un repositorio APT firmado de NexoAustral.
+
+Descartado: `TYPE` no se incorporará.
+
+## [1.0.0] — 2026-12-11 — Primera versión oficial
+
+Publicada en GitHub (repositorio público NexoAustral/NexoTerminal): Release y tag `v1.0.0`
+sobre el commit `be8d4d8`, con el instalador `nexoterminal_1.0.0_all.deb` y su archivo
+`nexoterminal_1.0.0_all.deb.sha256`; la CI (ejecución n.º 4) terminó correctamente.
 
 Parte de la 0.3.0-beta.7 aprobada (copia completa e instalador conservados). Sin cambios en
 las funciones ni en el diseño aprobados, salvo lo indicado.
@@ -55,6 +77,9 @@ las funciones ni en el diseño aprobados, salvo lo indicado.
   afirmaciones jurídicas no verificadas. `SECURITY.md`: versiones con soporte 1.0.x.
 - Cabeceras SPDX en iconos, estilos, metadatos, acciones de Nemo y plantillas de GitHub.
 - La CI compila las traducciones antes de las pruebas.
+- Tras la publicación: README en inglés y en español con insignias de CI, última versión y
+  licencia; instalación recomendada desde GitHub Releases con verificación SHA-256 y
+  compilación desde el código fuente como alternativa.
 
 ## [0.3.0-beta.7] — 2026-12-09 — Etapa 3.2: reinicio para aplicar el idioma
 
